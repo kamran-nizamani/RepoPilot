@@ -171,6 +171,10 @@ Do not modify files yet.
 - [ ] MCP integration
 - [ ] Repository-specific project memory
 
+## Build regression check
+
+Run `npm run build` under Node 24 after installing dependencies. The pull request workflow checks compilation and page generation. It cannot confirm GitHub write access or provider credentials. For file filtering, verify synthetic paths such as `src/main.ts` and `app/page.TSX` are accepted while generated files under `dist/` and `.next/` are ignored.
+
 ## Contributing
 
 Issues, bug reports, improvements, tests, and documentation contributions are welcome.
