@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-const ignored=/(^|\\/)(node_modules|.git|.next|dist|build|coverage|vendor)(\\/|$)/;
-const allowed=/\\.(ts|tsx|js|jsx|py|java|go|rs|php|rb|json|yml|yaml|env|ini|cfg|toml|sql)$/i;
+const ignored=/(^|\/)(node_modules|\.git|\.next|dist|build|coverage|vendor)(\/|$)/;
+const allowed=/\.(ts|tsx|js|jsx|py|java|go|rs|php|rb|json|yml|yaml|env|ini|cfg|toml|sql)$/i;
 const rules=[
   {id:"hardcoded-secret",severity:"high",re:/\b(api[_-]?key|secret|password|token)\s*[:=]\s*["'][^"']{8,}["']/i,message:"Possible hardcoded credential."},
   {id:"private-key",severity:"critical",re:/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/i,message:"Private key material detected."},
