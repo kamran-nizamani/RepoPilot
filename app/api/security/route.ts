@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-const ignored=/(^|\/)(node_modules|\.git|\.next|dist|build|coverage|vendor)(\/|$)/;
-const allowed=/\.(ts|tsx|js|jsx|py|java|go|rs|php|rb|json|yml|yaml|env|ini|cfg|toml|sql)$/i;
+import { isScannableSourcePath } from "./source-paths";
+
 const rules=[
   {id:"hardcoded-secret",severity:"high",re:/\b(api[_-]?key|secret|password|token)\s*[:=]\s*["'][^"']{8,}["']/i,message:"Possible hardcoded credential."},
   {id:"private-key",severity:"critical",re:/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/i,message:"Private key material detected."},
@@ -18,7 +18,7 @@ export async function POST(req:Request){
   const meta=await fetch(`https://api.github.com/repos/${owner}/${repo}`,h); if(!meta.ok)throw Error("Repository could not be read.");
   const info=await meta.json(); const tr=await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${encodeURIComponent(info.default_branch)}?recursive=1`,h);
   if(!tr.ok)throw Error("Repository tree could not be read."); const tree=await tr.json();
-  const files=(tree.tree||[]).filter((x:any)=>x.type==="blob"&&!ignored.test(x.path)&&allowed.test(x.path)).slice(0,120);
+  const files=(tree.tree||[]).filter((x:any)=>x.type==="blob"&&isScannableSourcePath(x.path)).slice(0,120);
   const findings:any[]=[];
   await Promise.all(files.map(async(f:any)=>{try{const p=f.path.split("/").map(encodeURIComponent).join("/");const r=await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${encodeURIComponent(info.default_branch)}/${p}`,h);if(!r.ok)return;const text=(await r.text()).slice(0,30000);for(const rule of rules){const lines=text.split("\n");lines.forEach((line,i)=>{if(rule.re.test(line)&&findings.length<100)findings.push({id:rule.id,severity:rule.severity,path:f.path,line:i+1,message:rule.message});});}}catch{}}));
   const order={critical:0,high:1,medium:2,low:3};findings.sort((a,b)=>(order[a.severity as keyof typeof order]??9)-(order[b.severity as keyof typeof order]??9));
