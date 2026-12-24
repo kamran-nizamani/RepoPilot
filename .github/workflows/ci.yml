@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/runtime-diagnostics]
   pull_request:
-    branches: [main]
+    branches: [main, fix/route-path-filters]
 
 jobs:
   build:
@@ -15,4 +15,5 @@ jobs:
         with:
           node-version: 24
       - run: npm install
+      - run: npm test
       - run: npm run build

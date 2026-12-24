@@ -157,15 +157,23 @@ Do not modify files yet.
 - [x] Pull request creation
 - [x] Stale-patch verification
 - [x] Web dashboard
+- [x] Lightweight static security/dependency scanning
 - [ ] Automated test execution in an isolated sandbox
+- [x] Ranked source retrieval with explicit focus-file support
 - [ ] AST-aware code indexing
 - [ ] Semantic/vector retrieval
 - [ ] Dependency graph analysis
-- [ ] Security/CWE analysis
+- [x] Security signal analysis (credential/eval/shell/SQL patterns)
+- [ ] Full CWE/advisory integration
 - [ ] Multi-provider AI support
-- [ ] Persistent run history
+- [x] Privacy-first local run history
+- [ ] Server-side persistent run history
 - [ ] MCP integration
 - [ ] Repository-specific project memory
+
+## Build regression check
+
+Run `npm run build` under Node 24 after installing dependencies. The pull request workflow checks compilation and page generation. It cannot confirm GitHub write access or provider credentials. For file filtering, verify synthetic paths such as `src/main.ts` and `app/page.TSX` are accepted while generated files under `dist/` and `.next/` are ignored.
 
 ## Contributing
 

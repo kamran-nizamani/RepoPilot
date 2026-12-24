@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server";
+import { runtimeConfiguration } from "./configuration";
 
 export async function GET() {
   return NextResponse.json({
     status: "ok",
     service: "repopilot-web",
     mode: "hosted",
-    configuration: {
-      gemini: Boolean(process.env.GEMINI_API_KEY),
-      githubWrite: Boolean(process.env.GITHUB_TOKEN),
-    },
-  });
+    configuration: runtimeConfiguration(process.env),
+  }, { headers: { "Cache-Control": "no-store" } });
 }
