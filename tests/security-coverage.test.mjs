@@ -49,3 +49,35 @@ test('reports omitted findings only when exceeding the cap', async () => {
     assert.equal(result.findingsCapped, count > 100);
   }
 });
+
+test('a later critical or high finding displaces lower severity when the result cap is full', async () => {
+  const result = await scanFiles(candidates('many.js', 'sensitive.js', 'config.js'), async path => {
+    if (path !== 'many.js') await new Promise(resolve => setTimeout(resolve, 10));
+    // Artificial marker only, not usable credentials or key material.
+    return new Response(path === 'many.js' ? 'eval(input)\n'.repeat(100) :
+      path === 'sensitive.js' ? '-----BEGIN PRIVATE KEY-----' : 'password = "synthetic-only"');
+  });
+  assert.equal(result.scanned, 3);
+  assert.equal(result.findings.length, 100);
+  assert.equal(result.findingsCapped, true);
+  assert.deepEqual(result.findings.slice(0, 2).map(f => [f.severity, f.path]),
+    [['critical', 'sensitive.js'], ['high', 'config.js']]);
+  assert.equal(result.findings.filter(f => f.severity === 'medium').length, 98);
+  assert.equal(result.findings.at(-1).line, 98);
+});
+
+test('capped findings have deterministic path and line order despite asynchronous read completion', async () => {
+  const run = async delayed => scanFiles(candidates('b.js', 'a.js'), async path => {
+    if (path === delayed) await new Promise(resolve => setTimeout(resolve, 10));
+    return new Response('eval(input)\n'.repeat(60));
+  });
+  const first = await run('a.js');
+  const second = await run('b.js');
+  assert.equal(first.findingsCapped, true);
+  assert.deepEqual(first.findings, second.findings);
+  assert.deepEqual(first.findings.slice(0, 60).map(f => [f.path, f.line]),
+    Array.from({length: 60}, (_, i) => ['a.js', i + 1]));
+  assert.deepEqual(first.findings.at(-1), second.findings.at(-1));
+  assert.equal(first.findings.at(-1).path, 'b.js');
+  assert.equal(first.findings.at(-1).line, 40);
+});
