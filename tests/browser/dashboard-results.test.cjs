@@ -1,0 +1,110 @@
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const { spawn } = require('node:child_process');
+const origin = 'http://127.0.0.1:4177';
+const first = 'https://github.com/fixture/first';
+const second = 'https://github.com/fixture/second';
+let browser, server;
+before(async () => {
+  server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '4177'], { stdio: 'ignore' });
+  for (let i = 0; i < 100; i++) {
+    try { if ((await fetch(origin + '/dashboard')).ok) break; } catch {}
+    if (i === 99) throw Error('Dashboard server did not start');
+    await new Promise(resolve => setTimeout(resolve, 200));
+  }
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+});
+after(async () => { try { await browser?.close(); } finally { server?.kill(); } });
+function result(kind, repoUrl) {
+  const repository = repoUrl.split('/').slice(-2).join('/');
+  if (kind === 'analyze') return { repository, branch: 'main', description: 'fixture', stars: 0, forks: 0, openIssues: 0, files: 1, sizeKb: 1, visibleFiles: [], languages: {}, detected: [], commits: [], issues: [], security: [], plan: [] };
+  if (kind === 'security') return { repository, findings: [{ severity: 'medium', path: repository.split('/')[1] + '.js', line: 1, id: 'fixture' }], scanned: 1, attempted: 1, eligible: 1 };
+  return { repository, totalDeclared: 1, manifests: [{ file: repository.split('/')[1] + '.json', count: 1 }] };
+}
+async function fixture(handler) {
+  const page = await browser.newPage();
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    const kind = url.pathname.match(/^\/api\/(analyze|security|dependencies)$/)?.[1];
+    if (!kind) return route.continue();
+    const repoUrl = route.request().postDataJSON().repoUrl;
+    const response = await handler(kind, repoUrl);
+    await route.fulfill({ status: response?.status || 200, json: response?.json || result(kind, repoUrl) }).catch(() => {});
+  });
+  await page.goto(origin + '/dashboard');
+  await page.getByPlaceholder('https://github.com/owner/repo').fill(first);
+  return page;
+}
+const input = page => page.getByPlaceholder('https://github.com/owner/repo');
+const analyze = page => page.getByRole('button', { name: 'Analyze repository →' });
+const scan = page => page.getByRole('button', { name: 'Scan security + dependencies →' });
+const repo = (page, name) => page.getByRole('heading', { name: 'fixture/' + name, exact: true });
+const file = (page, name) => page.getByText('medium · ' + name + '.js:1', { exact: true });
+test('switching URL removes all results and late responses cannot restore the old repository', async () => {
+  let hold = false, release;
+  const gate = new Promise(resolve => { release = resolve; });
+  let started = 0;
+  const page = await fixture(async (kind) => { if (hold) { started++; await gate; } });
+  try {
+    await analyze(page).click();
+    await scan(page).click();
+    await repo(page, 'first').waitFor();
+    await file(page, 'first').waitFor();
+    await input(page).fill(second);
+    assert.equal(await repo(page, 'first').count(), 0);
+    assert.equal(await file(page, 'first').count(), 0);
+    await input(page).fill(first);
+    hold = true;
+    await analyze(page).click();
+    await scan(page).click();
+    for (let i = 0; started < 3 && i < 100; i++) await new Promise(r => setTimeout(r, 20));
+    assert.equal(started, 3);
+    await input(page).fill(second);
+    // Complete fresh requests before releasing the stale ones.
+    hold = false;
+    await analyze(page).click();
+    await scan(page).click();
+    await repo(page, 'second').waitFor();
+    await file(page, 'second').waitFor();
+    release();
+    await page.waitForTimeout(200);
+    assert.equal(await repo(page, 'first').count(), 0);
+    assert.equal(await file(page, 'first').count(), 0);
+    assert.equal(await repo(page, 'second').count(), 1);
+    assert.equal(await file(page, 'second').count(), 1);
+  } finally { release(); await page.close(); }
+});
+test('failed same-repository refresh removes old results and leaves independent operations usable', async () => {
+  let failAnalysis = false, failScan = false;
+  const page = await fixture(async kind => {
+    if (kind === 'analyze' && failAnalysis) return { status: 400, json: { error: 'fixture analysis failure' } };
+    if (kind === 'dependencies' && failScan) return { status: 400, json: { error: 'fixture dependency failure' } };
+  });
+  try {
+    await analyze(page).click();
+    await scan(page).click();
+    await repo(page, 'first').waitFor();
+    await file(page, 'first').waitFor();
+    failAnalysis = true;
+    await analyze(page).click();
+    await page.getByText('fixture analysis failure', { exact: true }).waitFor();
+    assert.equal(await repo(page, 'first').count(), 0);
+    assert.equal(await file(page, 'first').count(), 1);
+    failScan = true;
+    await scan(page).click();
+    await page.getByText('fixture dependency failure', { exact: true }).waitFor();
+    assert.equal(await file(page, 'first').count(), 0);
+    assert.equal(await page.getByText('first.json', { exact: true }).count(), 0);
+    assert.equal(await page.getByText('fixture analysis failure', { exact: true }).count(), 1);
+    failAnalysis = false;
+    await analyze(page).click();
+    await repo(page, 'first').waitFor();
+    assert.equal(await page.getByText('fixture dependency failure', { exact: true }).count(), 1);
+    failScan = false;
+    await scan(page).click();
+    await file(page, 'first').waitFor();
+    assert.equal(await page.getByText('fixture dependency failure', { exact: true }).count(), 0);
+  } finally { await page.close(); }
+});
