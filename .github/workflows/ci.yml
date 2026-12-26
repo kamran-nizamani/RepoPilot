@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, fix/runtime-diagnostics]
   pull_request:
-    branches: [main, fix/route-path-filters, feat/risk-findings-explorer, feat/download-risk-report]
+    branches: [main, fix/route-path-filters, feat/risk-findings-explorer, feat/download-risk-report, fix/pin-risk-scan-revisions]
 
 permissions:
   contents: read

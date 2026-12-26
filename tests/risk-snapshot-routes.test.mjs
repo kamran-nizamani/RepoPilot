@@ -17,6 +17,7 @@ const hooks = registerHooks({
 });
 const { POST: security } = await import("../app/api/security/route.ts");
 const { POST: dependencies } = await import("../app/api/dependencies/route.ts");
+const { POST: risk } = await import("../app/api/risk/route.ts");
 hooks.deregister();
 
 const repoUrl = "https://github.com/fixture/repo";
@@ -28,14 +29,14 @@ const request = (url = repoUrl) => new Request("http://localhost/api/risk", {
   method: "POST", body: JSON.stringify({ repoUrl: url })
 });
 
-function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = false } = {}) {
+function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = false, movingBranch = false, manifestFailure = false } = {}) {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url, options) => {
     calls.push(String(url));
     const json = (value, status = 200) => Response.json(value, { status });
     if (url === api) return json({ default_branch: branch });
     if (url === api + "/branches/" + encodeURIComponent(branch))
-      return json({ name: branch, commit: { sha: invalidRevision ? "main" : commit,
+      return json({ name: branch, commit: { sha: invalidRevision ? "main" : movingBranch && calls.filter(x => x === url).length > 1 ? "d".repeat(40) : commit,
         commit: { tree: { sha: treeSha } } } }, branchStatus);
     if (url === api + "/git/trees/" + treeSha + "?recursive=1")
       return json({ sha: wrongTree ? "c".repeat(40) : treeSha, truncated: false,
@@ -45,8 +46,10 @@ function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = fal
       return json({ tree: [{ type: "blob", path: "src/app.js" }], truncated: false });
     if (url === raw + "/" + commit + "/src/app.js")
       return new Response("eval(input)");
-    if (url === raw + "/" + commit + "/package.json")
-      return json({ dependencies: { example: "1.0.0" } });
+    if (url === raw + "/" + commit + "/package.json") {
+      if (manifestFailure) throw Error("Manifest transport failed");
+      return json({ dependencies: { example: "1.0.0" }, description: "SYNTHETIC_RAW_MANIFEST" });
+    }
     if (String(url).startsWith(raw + "/")) return new Response("not found", { status: 404 });
     throw Error("Unexpected mocked request: " + url);
   });
@@ -81,7 +84,7 @@ test("dependencies route pins every manifest read to the resolved revision", asy
 });
 
 test("unavailable or malformed revisions fail without falling back to moving refs", async t => {
-  for (const route of [security, dependencies]) {
+  for (const route of [security, dependencies, risk]) {
     for (const opts of [{ branchStatus: 404 }, { invalidRevision: true }]) {
       const calls = setup(t, opts);
       const res = await route(request());
@@ -106,8 +109,39 @@ test("risk endpoints reject malformed repository path inputs before network acce
   for (const url of ["https://github.com/fixture/..", "https://github.com/fixture/%2e%2e",
     "https://github.com/fixture/repo/extra", "https://github.com/fixture@elsewhere/repo",
     "https://example.org/fixture/repo"]) {
-    for (const route of [security, dependencies])
+    for (const route of [security, dependencies, risk])
       assert.equal((await route(request(url))).status, 400);
   }
   assert.deepEqual(calls, []);
+});
+
+test("combined risk route resolves a moving branch only once and pins both readers", async t => {
+  const calls = setup(t, { movingBranch: true });
+  const response = await risk(request());
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.security.commitSha, commit);
+  assert.equal(result.dependencies.commitSha, commit);
+  assert.equal(result.security.scanned, 1);
+  assert.equal(result.dependencies.totalDeclared, 1);
+  assert.deepEqual(result.dependencies.manifests, [{ file: "package.json", count: 1 }]);
+  assert.doesNotMatch(JSON.stringify(result), /SYNTHETIC_RAW_MANIFEST|preview/);
+  assert.equal(calls.filter(url => url === api).length, 1);
+  assert.equal(calls.filter(url => url === api + "/branches/" + encodeURIComponent(branch)).length, 1);
+  const rawCalls = calls.filter(url => url.startsWith(raw));
+  assert.equal(rawCalls.length, 7);
+  assert.ok(rawCalls.every(url => url.startsWith(raw + "/" + commit + "/")));
+});
+
+test("combined route returns an error rather than a partially successful response", async t => {
+  for (const options of [{ wrongTree: true }, { manifestFailure: true }]) {
+    setup(t, options);
+    const response = await risk(request());
+    assert.equal(response.status, 500);
+    const result = await response.json();
+    assert.match(result.error, /tree did not match|Manifest transport failed/);
+    assert.equal(result.security, undefined);
+    assert.equal(result.dependencies, undefined);
+    t.mock.restoreAll();
+  }
 });
