@@ -13,6 +13,43 @@ const MAX_FINDINGS = 100;
 type Candidate = { path: string };
 type Finding = { id: string; severity: string; path: string; line: number; message: string };
 
+const severityOrder: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3 };
+const compareText = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
+function compareFindings(a: Finding, b: Finding) {
+  return (severityOrder[a.severity] ?? 9) - (severityOrder[b.severity] ?? 9) ||
+    compareText(a.path, b.path) || a.line - b.line || compareText(a.id, b.id);
+}
+
+// Read only enough UTF-8 to know the existing character prefix and whether
+// bytes were omitted. Bound decoder work even when a transport yields a large
+// chunk. TextDecoder preserves split sequences and Response.text()'s BOM behavior.
+async function readPrefix(response: Response) {
+  if (!response.body) return { text: "", truncated: false };
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let text = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) {
+        text += decoder.decode();
+        return { text: text.slice(0, MAX_CHARS), truncated: text.length > MAX_CHARS };
+      }
+      for (let offset = 0; offset < value.length; offset += 8192) {
+        text += decoder.decode(value.subarray(offset, offset + 8192), { stream: true });
+        if (text.length > MAX_CHARS) {
+          // Once truncation is observed, the scanned prefix is complete.
+          // A cancellation failure cannot invalidate already-read text.
+          await reader.cancel().catch(() => undefined);
+          return { text: text.slice(0, MAX_CHARS), truncated: true };
+        }
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export async function scanFiles(
   candidates: Candidate[],
   readFile: (path: string) => Promise<Response>,
@@ -22,32 +59,41 @@ export async function scanFiles(
   let truncatedFiles = 0;
   let findingsCapped = false;
   const findings: Finding[] = [];
+  // Retain only the highest-ranked findings, independent of response timing.
+  // Once full, a more severe finding can displace the current lowest ranked one.
+  function retain(finding: Finding) {
+    if (findings.length === MAX_FINDINGS) {
+      findingsCapped = true;
+      if (compareFindings(finding, findings[findings.length - 1]) >= 0) return;
+      findings.pop();
+    }
+    let lo = 0, hi = findings.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (compareFindings(finding, findings[mid]) < 0) hi = mid;
+      else lo = mid + 1;
+    }
+    findings.splice(lo, 0, finding);
+  }
   await Promise.all(selected.map(async ({ path }) => {
-    let text: string;
+    let prefix: Awaited<ReturnType<typeof readPrefix>>;
     try {
       const response = await readFile(path);
       if (!response.ok) return;
-      text = await response.text();
+      prefix = await readPrefix(response);
     } catch {
       return;
     }
     scanned++;
-    if (text.length > MAX_CHARS) truncatedFiles++;
-    const lines = text.slice(0, MAX_CHARS).split("\n");
+    if (prefix.truncated) truncatedFiles++;
+    const lines = prefix.text.split("\n");
     for (const rule of rules) {
       lines.forEach((line, i) => {
         if (!rule.re.test(line)) return;
-        if (findings.length < MAX_FINDINGS) {
-          findings.push({id: rule.id, severity: rule.severity, path, line: i + 1, message: rule.message});
-        } else {
-          findingsCapped = true;
-        }
+        retain({id: rule.id, severity: rule.severity, path, line: i + 1, message: rule.message});
       });
     }
   }));
-  const order = { critical: 0, high: 1, medium: 2, low: 3 };
-  findings.sort((a, b) => (order[a.severity as keyof typeof order] ?? 9) -
-    (order[b.severity as keyof typeof order] ?? 9));
   return { eligible: candidates.length, attempted: selected.length, scanned,
     failed: selected.length - scanned, truncatedFiles, findingsCapped, findings };
 }
