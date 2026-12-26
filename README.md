@@ -171,6 +171,10 @@ Do not modify files yet.
 - [ ] MCP integration
 - [ ] Repository-specific project memory
 
+## Build regression check
+
+Run `npm run build` under Node 24 after installing dependencies. The pull request workflow checks compilation and page generation. It cannot confirm GitHub write access or provider credentials. For file filtering, verify synthetic paths such as `src/main.ts` and `app/page.TSX` are accepted while generated files under `dist/` and `.next/` are ignored. The security scan examines up to the first 30,000 UTF-16 code units per file; once truncation is observed it cancels the remaining response rather than intentionally reading to EOF. It retains at most 100 findings from the scanned file prefixes, ranked by severity, then path, line and rule ID. Faster file responses cannot crowd out more severe findings. The dashboard marks capped or incomplete scans as partial; these lightweight signals are not a full security audit. Changing the repository URL clears results and cancels pending client requests; refreshing a scan clears the previous scan output, including on failure. Analysis and risk-scan errors remain separate. After the production build, run `npx playwright install chromium` and `npm run test:browser` for dashboard regressions using synthetic API responses without contacting GitHub.
+
 ## Contributing
 
 Issues, bug reports, improvements, tests, and documentation contributions are welcome.
