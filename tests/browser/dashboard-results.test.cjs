@@ -173,7 +173,9 @@ test('downloads all returned risk metadata, never raw previews, and invalidates 
     });
     assert.deepEqual(report.dependencies.manifests, [{ file: 'package.json', count: 1 }]);
     assert.equal(report.dependencies.repository, 'fixture/first');
-    assert.match(report.limitations.join(' '), /not pinned/i);
+    assert.equal(report.snapshotStatus, 'unknown');
+    assert.equal(report.security.commitSha, null);
+    assert.match(report.limitations.join(' '), /not guaranteed to be pinned/i);
     assert.match(report.limitations.join(' '), /not a full security audit/i);
     assert.doesNotMatch(raw, /SYNTHETIC_RAW|preview|source":/);
     fail = true;
@@ -185,5 +187,35 @@ test('downloads all returned risk metadata, never raw previews, and invalidates 
     await button.waitFor();
     await input(page).fill(second);
     assert.equal(await button.count(), 0);
+  } finally { await page.close(); }
+});
+
+test('risk scan identifies mismatched revisions and updates after a matching refresh', async () => {
+  const firstSha = 'a'.repeat(40), secondSha = 'b'.repeat(40);
+  let matching = false;
+  const page = await fixture(async (kind, url) => {
+    if (kind === 'security' || kind === 'dependencies') return { json: {
+      ...result(kind, url), commitSha: kind === 'security' || matching ? firstSha : secondSha
+    } };
+  });
+  try {
+    await scan(page).click();
+    await file(page, 'first').waitFor();
+    const warning = page.getByText('Scans used different revisions. Refresh before comparing results.');
+    assert.equal(await warning.count(), 1);
+    const button = page.getByRole('button', { name: 'Download risk report (JSON)' });
+    const [download] = await Promise.all([page.waitForEvent('download'), button.click()]);
+    const report = JSON.parse(await readFile(await download.path(), 'utf8'));
+    assert.equal(report.snapshotStatus, 'different_revisions');
+    assert.equal(report.security.commitSha, firstSha);
+    assert.equal(report.dependencies.commitSha, secondSha);
+    matching = true;
+    await scan(page).click();
+    await page.getByText('Both scans used the same commit.').waitFor();
+    assert.equal(await warning.count(), 0);
+    const [next] = await Promise.all([page.waitForEvent('download'), button.click()]);
+    const refreshed = JSON.parse(await readFile(await next.path(), 'utf8'));
+    assert.equal(refreshed.snapshotStatus, 'same_revision');
+    assert.equal(refreshed.dependencies.commitSha, firstSha);
   } finally { await page.close(); }
 });

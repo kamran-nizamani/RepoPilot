@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { buildRiskReport, type SecurityResult, type DependencyResult } from "./risk-report";
+import { buildRiskReport, riskSnapshotStatus, type SecurityResult, type DependencyResult } from "./risk-report";
 
 export default function RiskReportDownload({ security, dependencies }: {
   security: SecurityResult;
   dependencies: DependencyResult;
 }) {
   const [error, setError] = useState("");
+  const status = riskSnapshotStatus(security, dependencies);
 
   function download() {
     setError("");
@@ -37,7 +38,14 @@ export default function RiskReportDownload({ security, dependencies }: {
   return <div style={{ marginTop: 12 }}>
     <button className="btn ghost" type="button" onClick={download}>Download risk report (JSON)</button>
     <p className="muted">Downloads all returned finding locations and coverage, plus manifest counts.
-      No raw source or manifest previews. This is not a complete audit or a pinned commit snapshot.</p>
+      No raw source or manifest previews. This is not a complete audit.</p>
+    <p className={status === "same_revision" ? "muted" : "warn"} role="status">
+      {status === "same_revision" ? "Both scans used the same commit." :
+        status === "different_revisions" ? "Scans used different revisions. Refresh before comparing results." :
+        "Commit identity unavailable. The scans may not represent the same revision."}
+    </p>
+    <p className="muted">Security commit: {security.commitSha || "unknown"}<br/>
+      Dependencies commit: {dependencies.commitSha || "unknown"}</p>
     {error && <p className="error" role="alert">{error}</p>}
   </div>;
 }
