@@ -20,6 +20,36 @@ function compareFindings(a: Finding, b: Finding) {
     compareText(a.path, b.path) || a.line - b.line || compareText(a.id, b.id);
 }
 
+// Read only enough UTF-8 to know the existing character prefix and whether
+// bytes were omitted. Bound decoder work even when a transport yields a large
+// chunk. TextDecoder preserves split sequences and Response.text()'s BOM behavior.
+async function readPrefix(response: Response) {
+  if (!response.body) return { text: "", truncated: false };
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let text = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) {
+        text += decoder.decode();
+        return { text: text.slice(0, MAX_CHARS), truncated: text.length > MAX_CHARS };
+      }
+      for (let offset = 0; offset < value.length; offset += 8192) {
+        text += decoder.decode(value.subarray(offset, offset + 8192), { stream: true });
+        if (text.length > MAX_CHARS) {
+          // Once truncation is observed, the scanned prefix is complete.
+          // A cancellation failure cannot invalidate already-read text.
+          await reader.cancel().catch(() => undefined);
+          return { text: text.slice(0, MAX_CHARS), truncated: true };
+        }
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export async function scanFiles(
   candidates: Candidate[],
   readFile: (path: string) => Promise<Response>,
@@ -46,17 +76,17 @@ export async function scanFiles(
     findings.splice(lo, 0, finding);
   }
   await Promise.all(selected.map(async ({ path }) => {
-    let text: string;
+    let prefix: Awaited<ReturnType<typeof readPrefix>>;
     try {
       const response = await readFile(path);
       if (!response.ok) return;
-      text = await response.text();
+      prefix = await readPrefix(response);
     } catch {
       return;
     }
     scanned++;
-    if (text.length > MAX_CHARS) truncatedFiles++;
-    const lines = text.slice(0, MAX_CHARS).split("\n");
+    if (prefix.truncated) truncatedFiles++;
+    const lines = prefix.text.split("\n");
     for (const rule of rules) {
       lines.forEach((line, i) => {
         if (!rule.re.test(line)) return;

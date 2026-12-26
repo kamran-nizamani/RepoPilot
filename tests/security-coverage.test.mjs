@@ -8,7 +8,7 @@ test('counts only successfully read responses, including an empty file', async (
   const result = await scanFiles(candidates('ok.js', 'empty.js', 'missing.js', 'network.js', 'broken.js'), async path => {
     if (path === 'missing.js') return new Response('not found', {status: 404});
     if (path === 'network.js') throw Error('offline');
-    if (path === 'broken.js') return {ok: true, text: async () => {throw Error('read failed');}};
+    if (path === 'broken.js') return new Response(new ReadableStream({start(controller) {controller.error(Error('read failed'));}}));
     return new Response(path === 'ok.js' ? 'eval(input)' : '');
   });
   assert.equal(result.eligible, 5);
@@ -80,4 +80,42 @@ test('capped findings have deterministic path and line order despite asynchronou
   assert.deepEqual(first.findings.at(-1), second.findings.at(-1));
   assert.equal(first.findings.at(-1).path, 'b.js');
   assert.equal(first.findings.at(-1).line, 40);
+});
+
+test('stops consuming a large source response once its scan prefix is known', async () => {
+  const encoder = new TextEncoder();
+  let pulls = 0;
+  let cancelled = false;
+  const result = await scanFiles(candidates('large.js'), async () => new Response(new ReadableStream({
+    pull(controller) {
+      pulls++;
+      if (pulls === 1) {
+        controller.enqueue(encoder.encode('eval(input)\n' + ' '.repeat(32_000)));
+      } else {
+        controller.error(new Error('Unexpected read past the scan prefix'));
+      }
+    },
+    cancel() { cancelled = true; },
+  }, {highWaterMark: 0})));
+  assert.equal(result.scanned, 1);
+  assert.equal(result.failed, 0);
+  assert.equal(result.truncatedFiles, 1);
+  assert.deepEqual(result.findings.map(f => [f.path, f.line]), [['large.js', 1]]);
+  assert.equal(pulls, 1);
+  assert.equal(cancelled, true);
+});
+
+test('streaming prefix counts decoded UTF-16 characters and handles split UTF-8/BOM', async () => {
+  const suffix = '\neval(input)';
+  const bytes = new TextEncoder().encode('\uFEFF' + '€'.repeat(30_000 - suffix.length) + suffix);
+  const chunks = [bytes.slice(0, 1), bytes.slice(1, 4), bytes.slice(4, 5000), bytes.slice(5000)];
+  const exact = await scanFiles(candidates('unicode.js'), async () => new Response(new ReadableStream({
+    start(controller) {
+      for (const chunk of chunks) controller.enqueue(chunk);
+      controller.close();
+    },
+  })));
+  assert.equal(exact.scanned, 1);
+  assert.equal(exact.truncatedFiles, 0);
+  assert.deepEqual(exact.findings.map(f => [f.path, f.line]), [['unicode.js', 2]]);
 });
