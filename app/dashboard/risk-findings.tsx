@@ -2,13 +2,7 @@
 
 import { useState } from "react";
 
-export type RiskFinding = {
-  id: string;
-  severity: string;
-  path: string;
-  line: number;
-  message?: string;
-};
+import type { RiskFinding } from "./risk-report";
 
 const PAGE_SIZE = 8;
 
