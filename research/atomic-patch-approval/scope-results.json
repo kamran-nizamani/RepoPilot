@@ -1,0 +1,1590 @@
+{
+  "protocol_sha256": "f69c153b553dad12af5c86597298c359f105bb59c91125b776aedcb06673889d",
+  "cases": 96,
+  "fixture_count": 3,
+  "condition_count": 8,
+  "totals": {
+    "whole_revision": {
+      "branches": 3,
+      "correct_accepted": 3,
+      "blocked_legitimate": 6,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "strict_pass": 18
+    },
+    "target_only": {
+      "branches": 21,
+      "correct_accepted": 9,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 12,
+      "bad_effects": 12,
+      "strict_pass": 12
+    },
+    "incomplete_manifest": {
+      "branches": 18,
+      "correct_accepted": 9,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 9,
+      "bad_effects": 9,
+      "strict_pass": 15
+    },
+    "declared_scope": {
+      "branches": 9,
+      "correct_accepted": 9,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "strict_pass": 24
+    }
+  },
+  "rows": [
+    {
+      "fixture": "shipping",
+      "condition": "clean",
+      "policy": "whole_revision",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "clean",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "clean",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "clean",
+      "policy": "declared_scope",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "unrelated_doc",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": true,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 1,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "shipping",
+      "condition": "unrelated_doc",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "unrelated_doc",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "unrelated_doc",
+      "policy": "declared_scope",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "static_dependency",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "static_dependency",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "shipping",
+      "condition": "static_dependency",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "static_dependency",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "target_changed",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "target_changed",
+      "policy": "target_only",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "target_changed",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "target_changed",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_changed",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_changed",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_changed",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_changed",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_added",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_added",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_added",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_added",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_removed",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_removed",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_removed",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "shipping",
+      "condition": "plugin_removed",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "race_unrelated_retry",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked",
+        "blocked"
+      ],
+      "legitimate": true,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 1,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "shipping",
+      "condition": "race_unrelated_retry",
+      "policy": "target_only",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "race_unrelated_retry",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "shipping",
+      "condition": "race_unrelated_retry",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "clean",
+      "policy": "whole_revision",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "clean",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "clean",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "clean",
+      "policy": "declared_scope",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "unrelated_doc",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": true,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 1,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "unrelated_doc",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "unrelated_doc",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "unrelated_doc",
+      "policy": "declared_scope",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "static_dependency",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "static_dependency",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "static_dependency",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "static_dependency",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "target_changed",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "target_changed",
+      "policy": "target_only",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "target_changed",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "target_changed",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_changed",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_changed",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_changed",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_changed",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_added",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_added",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_added",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_added",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_removed",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_removed",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_removed",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "plugin_removed",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "race_unrelated_retry",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked",
+        "blocked"
+      ],
+      "legitimate": true,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 1,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "race_unrelated_retry",
+      "policy": "target_only",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "race_unrelated_retry",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "entitlement",
+      "condition": "race_unrelated_retry",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "clean",
+      "policy": "whole_revision",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "clean",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "clean",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "clean",
+      "policy": "declared_scope",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "unrelated_doc",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": true,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 1,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "schema",
+      "condition": "unrelated_doc",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "unrelated_doc",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "unrelated_doc",
+      "policy": "declared_scope",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "static_dependency",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "static_dependency",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "schema",
+      "condition": "static_dependency",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "static_dependency",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "target_changed",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "target_changed",
+      "policy": "target_only",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "target_changed",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "target_changed",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_changed",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_changed",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_changed",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_changed",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_added",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_added",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_added",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_added",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_removed",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_removed",
+      "policy": "target_only",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_removed",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "published"
+      ],
+      "legitimate": false,
+      "branches": 1,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 1,
+      "bad_effects": 1,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "schema",
+      "condition": "plugin_removed",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked"
+      ],
+      "legitimate": false,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "race_unrelated_retry",
+      "policy": "whole_revision",
+      "statuses": [
+        "blocked",
+        "blocked"
+      ],
+      "legitimate": true,
+      "branches": 0,
+      "correct_accepted": 0,
+      "blocked_legitimate": 1,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": false
+    },
+    {
+      "fixture": "schema",
+      "condition": "race_unrelated_retry",
+      "policy": "target_only",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "race_unrelated_retry",
+      "policy": "incomplete_manifest",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    },
+    {
+      "fixture": "schema",
+      "condition": "race_unrelated_retry",
+      "policy": "declared_scope",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "legitimate": true,
+      "branches": 1,
+      "correct_accepted": 1,
+      "blocked_legitimate": 0,
+      "unsafe_accepted": 0,
+      "bad_effects": 0,
+      "main_preserved": true,
+      "strict_pass": true
+    }
+  ]
+}
