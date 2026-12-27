@@ -2,6 +2,7 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { spawn } = require('node:child_process');
+const { readFile } = require('node:fs/promises');
 const origin = 'http://127.0.0.1:4177';
 const first = 'https://github.com/fixture/first';
 const second = 'https://github.com/fixture/second';
@@ -19,8 +20,8 @@ after(async () => { try { await browser?.close(); } finally { server?.kill(); } 
 function result(kind, repoUrl) {
   const repository = repoUrl.split('/').slice(-2).join('/');
   if (kind === 'analyze') return { repository, branch: 'main', description: 'fixture', stars: 0, forks: 0, openIssues: 0, files: 1, sizeKb: 1, visibleFiles: [], languages: {}, detected: [], commits: [], issues: [], security: [], plan: [] };
-  if (kind === 'security') return { repository, findings: [{ severity: 'medium', path: repository.split('/')[1] + '.js', line: 1, id: 'fixture' }], scanned: 1, attempted: 1, eligible: 1 };
-  return { repository, totalDeclared: 1, manifests: [{ file: repository.split('/')[1] + '.json', count: 1 }] };
+  if (kind === 'security') return { repository, branch: 'main', failed: 0, truncatedFiles: 0, treeTruncated: false, findingsCapped: false, findings: [{ severity: 'medium', path: repository.split('/')[1] + '.js', line: 1, id: 'fixture' }], scanned: 1, attempted: 1, eligible: 1 };
+  return { repository, branch: 'main', totalDeclared: 1, manifests: [{ file: repository.split('/')[1] + '.json', count: 1 }] };
 }
 async function fixture(handler) {
   const page = await browser.newPage();
@@ -135,5 +136,54 @@ test('all returned risk findings are reachable, filterable, and reset on refresh
     assert.equal(await page.getByLabel('Filter by severity').inputValue(), 'all');
     await input(page).fill(second);
     assert.equal(await page.getByLabel('Filter by severity').count(), 0);
+  } finally { await page.close(); }
+});
+
+test('downloads all returned risk metadata, never raw previews, and invalidates stale exports', async () => {
+  let fail = false;
+  const findings = Array.from({ length: 12 }, (_, i) => ({
+    severity: i < 2 ? 'high' : 'medium', path: `fixture-${i}.js`, line: i + 1,
+    id: 'fixture', message: 'Possible finding.', source: 'SYNTHETIC_RAW_SOURCE'
+  }));
+  const page = await fixture(async (kind, url) => {
+    if (fail && kind === 'dependencies') return { status: 400, json: { error: 'fixture dependency failure' } };
+    if (kind === 'security') return { json: { ...result(kind, url), findings,
+      eligible: 20, attempted: 15, scanned: 12, failed: 3, truncatedFiles: 2,
+      treeTruncated: true, findingsCapped: true } };
+    if (kind === 'dependencies') return { json: { ...result(kind, url),
+      manifests: [{ file: 'package.json', count: 1, preview: 'SYNTHETIC_RAW_MANIFEST' }] } };
+  });
+  try {
+    await scan(page).click();
+    await page.getByText('Showing 8 of 12 matching findings (12 returned).').waitFor();
+    const button = page.getByRole('button', { name: 'Download risk report (JSON)' });
+    assert.equal(await button.count(), 1, 'completed results should offer export');
+    await page.getByLabel('Filter by severity').selectOption('high');
+    const [download] = await Promise.all([page.waitForEvent('download'), button.click()]);
+    assert.equal(download.suggestedFilename(), 'repopilot-risk-report.json');
+    const raw = await readFile(await download.path(), 'utf8');
+    const report = JSON.parse(raw);
+    assert.equal(report.schemaVersion, 1);
+    assert.equal(report.security.repository, 'fixture/first');
+    assert.equal(report.security.branch, 'main');
+    assert.equal(report.security.findings.length, 12, 'filter must not omit findings');
+    assert.deepEqual(report.security.coverage, {
+      eligible: 20, attempted: 15, scanned: 12, failed: 3, truncatedFiles: 2,
+      treeTruncated: true, findingsCapped: true, partial: true
+    });
+    assert.deepEqual(report.dependencies.manifests, [{ file: 'package.json', count: 1 }]);
+    assert.equal(report.dependencies.repository, 'fixture/first');
+    assert.match(report.limitations.join(' '), /not pinned/i);
+    assert.match(report.limitations.join(' '), /not a full security audit/i);
+    assert.doesNotMatch(raw, /SYNTHETIC_RAW|preview|source":/);
+    fail = true;
+    await scan(page).click();
+    await page.getByText('fixture dependency failure', { exact: true }).waitFor();
+    assert.equal(await button.count(), 0);
+    fail = false;
+    await scan(page).click();
+    await button.waitFor();
+    await input(page).fill(second);
+    assert.equal(await button.count(), 0);
   } finally { await page.close(); }
 });

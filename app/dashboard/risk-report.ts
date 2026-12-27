@@ -1,0 +1,67 @@
+// Explicit projection: exported JSON contains only the metadata used by the
+// risk workspace, not raw manifest previews or unrecognized response fields.
+export type RiskFinding = {
+  id: string;
+  severity: string;
+  path: string;
+  line: number;
+};
+
+export type SecurityResult = {
+  repository: string;
+  branch: string;
+  eligible: number;
+  attempted: number;
+  scanned: number;
+  failed: number;
+  truncatedFiles: number;
+  treeTruncated: boolean;
+  findingsCapped: boolean;
+  findings: RiskFinding[];
+};
+
+export type DependencyResult = {
+  repository: string;
+  branch: string;
+  totalDeclared: number;
+  manifests: { file: string; count: number }[];
+};
+
+export function isPartialSecurityScan(scan: SecurityResult) {
+  return scan.failed > 0 || scan.attempted < scan.eligible ||
+    scan.truncatedFiles > 0 || scan.treeTruncated || scan.findingsCapped;
+}
+
+export function buildRiskReport(security: SecurityResult, dependencies: DependencyResult,
+  exportedAt: string) {
+  return {
+    schemaVersion: 1,
+    exportedAt,
+    security: {
+      repository: security.repository,
+      branch: security.branch,
+      coverage: {
+        eligible: security.eligible,
+        attempted: security.attempted,
+        scanned: security.scanned,
+        failed: security.failed,
+        truncatedFiles: security.truncatedFiles,
+        treeTruncated: security.treeTruncated,
+        findingsCapped: security.findingsCapped,
+        partial: isPartialSecurityScan(security),
+      },
+      findings: security.findings.map(({ id, severity, path, line }) => ({ id, severity, path, line })),
+    },
+    dependencies: {
+      repository: dependencies.repository,
+      branch: dependencies.branch,
+      totalDeclared: dependencies.totalDeclared,
+      manifests: dependencies.manifests.map(({ file, count }) => ({ file, count })),
+    },
+    limitations: [
+      "Lightweight static signals only; not a full security audit. No findings does not mean secure.",
+      "Dependency counts are heuristics from selected manifests, not an installed inventory or advisory audit.",
+      "Security and dependency scans are separate branch reads, not pinned to the same commit.",
+    ],
+  };
+}
