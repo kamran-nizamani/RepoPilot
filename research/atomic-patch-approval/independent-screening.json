@@ -1,0 +1,2881 @@
+{
+  "corpus": "UNIST-LOFT/BugsInPyPP",
+  "revision": "bbb7d38a99446af8471ae205db4aecb4a1e2bdb4",
+  "classification": "metadata screening, not qualified regression sample or experiment results",
+  "order_sha256": "1b4d604aea903d1cb8ecd28ad4b8ef42da25f7bc6048243806c5a262f792a152",
+  "screened_prefix_count": 60,
+  "counts": {
+    "blocked_isolated_regression_not_run": 10,
+    "excluded_fewer_than_two_ordinary_source_files": 45,
+    "blocked_exact_pair": 5
+  },
+  "qualified": 0,
+  "isolated_runtime": {
+    "bwrap_check": "failed: loopback NETLINK_ROUTE operation not permitted",
+    "python": "3.12.16",
+    "historical_versions_required": "3.6–3.8 range (metadata); no pinned compatible isolated runtime established",
+    "untrusted_code_executed": false
+  },
+  "rows": [
+    {
+      "rank": 1,
+      "case": "spacy/8",
+      "upstream": "https://github.com/explosion/spaCy",
+      "base": "fa95c030a511337935d1a2e930cb954c7a4cd376",
+      "fixed": "5efae495f18f37316bd641a05ca26e62cb78e242",
+      "python_version": "3.7.7",
+      "test_path_metadata": "spacy/tests/matcher/test_matcher_logic.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "spacy/errors.py"
+      ],
+      "all_patch_paths": [
+        "spacy/errors.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "spacy/8",
+        "repo": "explosion/spaCy",
+        "compare": {
+          "base": "fa95c030a511337935d1a2e930cb954c7a4cd376",
+          "head": "5efae495f18f37316bd641a05ca26e62cb78e242",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "spacy/errors.py",
+              "status": "modified"
+            },
+            {
+              "path": "spacy/matcher/matcher.pyx",
+              "status": "modified"
+            },
+            {
+              "path": "spacy/tests/matcher/test_matcher_logic.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "fa95c030a511337935d1a2e930cb954c7a4cd376",
+          "path": "LICENSE",
+          "blob_sha": "11221f68744cf51349de4a985ad1d4e5cb13ecf4",
+          "type": "MIT-style"
+        },
+        {
+          "ref": "5efae495f18f37316bd641a05ca26e62cb78e242",
+          "path": "LICENSE",
+          "blob_sha": "11221f68744cf51349de4a985ad1d4e5cb13ecf4",
+          "type": "MIT-style"
+        }
+      ],
+      "upstream_fix_title": "Error when removing a matcher rule that doesn't exist (#4420)",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 2,
+      "case": "youtube-dl/34",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "07e764439a1cdd3a3b95fbf21acc6a517c6a889e",
+      "fixed": "410f3e73ab268f74a455798ee39de5caba90caea",
+      "python_version": "3.7.4",
+      "test_path_metadata": "test/test_utils.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "youtube-dl/34",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "07e764439a1cdd3a3b95fbf21acc6a517c6a889e",
+          "head": "410f3e73ab268f74a455798ee39de5caba90caea",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "test/test_utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/utils.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 3,
+      "case": "pandas/62",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "46a77f6",
+      "fixed": "74dad82827e9b13552df2d6d3fbbeb901821b53f",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/indexing/test_indexing.py",
+      "patch_file_count": 2,
+      "probable_python_source_paths": [
+        "pandas/core/internals/blocks.py",
+        "pandas/io/stata.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/internals/blocks.py",
+        "pandas/io/stata.py"
+      ],
+      "status": "blocked_exact_pair",
+      "upstream_comparison": {
+        "case": "pandas/62",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "head": "74dad82827e9b13552df2d6d3fbbeb901821b53f"
+        },
+        "error": [
+          "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#compare-two-commits\",\"status\":\"404\"}"
+        ]
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Exact upstream comparison unavailable (404); benchmark metadata not sufficient, no substitution of another base."
+    },
+    {
+      "rank": 4,
+      "case": "scrapy/22",
+      "upstream": "https://github.com/scrapy/scrapy",
+      "base": "a35aec71e96b0c0288c370afa425e8e700dca8b3",
+      "fixed": "bb2cf7c0d7199fffe0aa100e5c8a51c6b4b82fc2",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_exporters.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "scrapy/exporters.py"
+      ],
+      "all_patch_paths": [
+        "scrapy/exporters.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "scrapy/22",
+        "repo": "scrapy/scrapy",
+        "compare": {
+          "base": "a35aec71e96b0c0288c370afa425e8e700dca8b3",
+          "head": "bb2cf7c0d7199fffe0aa100e5c8a51c6b4b82fc2",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "scrapy/exporters.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_exporters.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 5,
+      "case": "pandas/153",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "ae22b80",
+      "fixed": "0c0a0cfbadcf01864d499599712edc9022eea12e",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/io/formats/test_to_csv.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/internals/blocks.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/internals/blocks.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "pandas/153",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "ae22b809d2466599a30cf0882b8592f8fe764a46",
+          "head": "0c0a0cfbadcf01864d499599712edc9022eea12e",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.0.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/_libs/writers.pyx",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/internals/blocks.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/io/formats/test_to_csv.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "ae22b809d2466599a30cf0882b8592f8fe764a46",
+          "path": "LICENSE",
+          "blob_sha": "924de26253bf437fe14610f9fdcf537935b1b3ac",
+          "type": "BSD-family"
+        },
+        {
+          "ref": "0c0a0cfbadcf01864d499599712edc9022eea12e",
+          "path": "LICENSE",
+          "blob_sha": "924de26253bf437fe14610f9fdcf537935b1b3ac",
+          "type": "BSD-family"
+        }
+      ],
+      "upstream_fix_title": "BUG: Set na_rep values before converting to string to prevent data truncation (#25103)",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 6,
+      "case": "luigi/33",
+      "upstream": "https://github.com/spotify/luigi",
+      "base": "a7c0662eab78fd226fd7ef6b4461d7199336cbb1",
+      "fixed": "fccb631a14e1d52138d39f06004be14ca8f3337d",
+      "python_version": "3.8.3",
+      "test_path_metadata": "test/parameter_test.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "luigi/task.py"
+      ],
+      "all_patch_paths": [
+        "luigi/task.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "luigi/33",
+        "repo": "spotify/luigi",
+        "compare": {
+          "base": "a7c0662eab78fd226fd7ef6b4461d7199336cbb1",
+          "head": "fccb631a14e1d52138d39f06004be14ca8f3337d",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "luigi/task.py",
+              "status": "modified"
+            },
+            {
+              "path": "test/parameter_test.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 7,
+      "case": "youtube-dl/37",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "98b7cf1acefe398f792ca6ff4c5f84f1b7785fcb",
+      "fixed": "676eb3f2dd542be3e84780b18388253382d3e465",
+      "python_version": "3.7.4",
+      "test_path_metadata": "test/test_utils.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "youtube-dl/37",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "98b7cf1acefe398f792ca6ff4c5f84f1b7785fcb",
+          "head": "676eb3f2dd542be3e84780b18388253382d3e465",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "test/test_utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/utils.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 8,
+      "case": "scrapy/8",
+      "upstream": "https://github.com/scrapy/scrapy",
+      "base": "f2f9350c47db73bdfb60773601b59b0633e1595a",
+      "fixed": "4e765acaed7a914630ee5320fa6f6523890a2b9d",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_item.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "scrapy/item.py"
+      ],
+      "all_patch_paths": [
+        "scrapy/item.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "scrapy/8",
+        "repo": "scrapy/scrapy",
+        "compare": {
+          "base": "f2f9350c47db73bdfb60773601b59b0633e1595a",
+          "head": "4e765acaed7a914630ee5320fa6f6523890a2b9d",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "scrapy/item.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_item.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 9,
+      "case": "youtube-dl/18",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "dc6520aa3d1fe7afc52613e392f15dde90af4844",
+      "fixed": "0396806f671e5828c2abdeb8048acf8b654507b6",
+      "python_version": "3.7.4",
+      "test_path_metadata": "test/test_YoutubeDL.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "youtube_dl/YoutubeDL.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/YoutubeDL.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "youtube-dl/18",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "dc6520aa3d1fe7afc52613e392f15dde90af4844",
+          "head": "0396806f671e5828c2abdeb8048acf8b654507b6",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "test/test_YoutubeDL.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/YoutubeDL.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 10,
+      "case": "pandas/93",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "425c2fb",
+      "fixed": "bde25278ccf4fb2d751c5e99e24b2270e0d62ef7",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/indexes/period/test_indexing.py;",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/arrays/datetimelike.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/arrays/datetimelike.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "pandas/93",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "425c2fbf29c71f304c30180e06a3a1b2c35ff9b4",
+          "head": "bde25278ccf4fb2d751c5e99e24b2270e0d62ef7",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "pandas/core/arrays/datetimelike.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/indexes/datetimelike.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/indexes/datetimes/test_indexing.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/indexes/period/test_indexing.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/indexes/timedeltas/test_indexing.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "425c2fbf29c71f304c30180e06a3a1b2c35ff9b4",
+          "path": "LICENSE",
+          "blob_sha": "924de26253bf437fe14610f9fdcf537935b1b3ac",
+          "type": "BSD-family"
+        },
+        {
+          "ref": "bde25278ccf4fb2d751c5e99e24b2270e0d62ef7",
+          "path": "LICENSE",
+          "blob_sha": "924de26253bf437fe14610f9fdcf537935b1b3ac",
+          "type": "BSD-family"
+        }
+      ],
+      "upstream_fix_title": "BUG: DTI/TDI/PI `where` accepting non-matching dtypes (#30791)",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 11,
+      "case": "pandas/53",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "f9b49c8",
+      "fixed": "020dcce17e3bd0983fca5b02556bd431140ab371",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/indexing/test_categorical.py;pandas/tests/indexing/test_loc.py",
+      "patch_file_count": 3,
+      "probable_python_source_paths": [
+        "pandas/core/indexes/base.py",
+        "pandas/core/series.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/indexes/base.py",
+        "pandas/core/series.py",
+        "pandas/tests/indexing/test_scalar.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "pandas/53",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "f9b49c8ee4d711c721b41496f3e8d3d25d73231e",
+          "head": "020dcce17e3bd0983fca5b02556bd431140ab371",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.1.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/indexes/base.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/series.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/indexing/test_categorical.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/indexing/test_loc.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/indexing/test_scalar.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "f9b49c8ee4d711c721b41496f3e8d3d25d73231e",
+          "path": "LICENSE",
+          "blob_sha": "76954a5a339ab03a07bce28961715f047771160d",
+          "type": "BSD-family"
+        },
+        {
+          "ref": "020dcce17e3bd0983fca5b02556bd431140ab371",
+          "path": "LICENSE",
+          "blob_sha": "76954a5a339ab03a07bce28961715f047771160d",
+          "type": "BSD-family"
+        }
+      ],
+      "upstream_fix_title": "BUG: using loc[int] with object index (#31905)",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 12,
+      "case": "pandas/113",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "b164624",
+      "fixed": "8705aad961dd227d38ff93a39697547b98109c9d",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/extension/test_integer.py",
+      "patch_file_count": 2,
+      "probable_python_source_paths": [
+        "pandas/conftest.py",
+        "pandas/core/arrays/integer.py"
+      ],
+      "all_patch_paths": [
+        "pandas/conftest.py",
+        "pandas/core/arrays/integer.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/113",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "b164624aa3a8170fd7d140122da391cbe32b7b8b",
+          "head": "8705aad961dd227d38ff93a39697547b98109c9d",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.0.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/conftest.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/arrays/integer.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/extension/test_integer.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "b164624aa3a8170fd7d140122da391cbe32b7b8b",
+          "path": "LICENSE",
+          "blob_sha": "924de26253bf437fe14610f9fdcf537935b1b3ac",
+          "type": "BSD-family"
+        },
+        {
+          "ref": "8705aad961dd227d38ff93a39697547b98109c9d",
+          "path": "LICENSE",
+          "blob_sha": "924de26253bf437fe14610f9fdcf537935b1b3ac",
+          "type": "BSD-family"
+        }
+      ],
+      "upstream_fix_title": "BUG: Fix comparison between nullable int and string (#28945)",
+      "reason": "One ordinary implementation path; conftest.py is test configuration."
+    },
+    {
+      "rank": 13,
+      "case": "fastapi/7",
+      "upstream": "https://github.com/tiangolo/fastapi",
+      "base": "cc4c13e4ae3f65fc76c23962b316df4a60e0c7e0",
+      "fixed": "19c77e35bdde33aeec1eb2cfa680f95016492b69",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_multi_body_errors.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "fastapi/exception_handlers.py"
+      ],
+      "all_patch_paths": [
+        "fastapi/exception_handlers.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "fastapi/7",
+        "repo": "fastapi/fastapi",
+        "compare": {
+          "base": "cc4c13e4ae3f65fc76c23962b316df4a60e0c7e0",
+          "head": "19c77e35bdde33aeec1eb2cfa680f95016492b69",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "fastapi/exception_handlers.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_multi_body_errors.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 14,
+      "case": "ansible/4",
+      "upstream": "https://github.com/ansible/ansible",
+      "base": "d91658ec0c8434c82c3ef98bfe9eb4e1027a43a3",
+      "fixed": "18a66e291dad71128a32d662aa808213acefe0e9",
+      "python_version": "3.6.9",
+      "test_path_metadata": "test/units/playbook/test_collectionsearch.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "lib/ansible/playbook/collectionsearch.py"
+      ],
+      "all_patch_paths": [
+        "lib/ansible/playbook/collectionsearch.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "ansible/4",
+        "repo": "ansible/ansible",
+        "compare": {
+          "base": "d91658ec0c8434c82c3ef98bfe9eb4e1027a43a3",
+          "head": "18a66e291dad71128a32d662aa808213acefe0e9",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "changelogs/fragments/68723-force-static-collections.yaml",
+              "status": "added"
+            },
+            {
+              "path": "lib/ansible/playbook/collectionsearch.py",
+              "status": "modified"
+            },
+            {
+              "path": "test/units/playbook/test_collectionsearch.py",
+              "status": "added"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 15,
+      "case": "youtube-dl/16",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "68d43a61b552007a718894967b869c0f1d8ff00f",
+      "fixed": "3869028ffb6be6ab719e5cf1004276dfdfd1216d",
+      "python_version": "3.7.4",
+      "test_path_metadata": "test/test_utils.py",
+      "patch_file_count": 2,
+      "probable_python_source_paths": [
+        "youtube_dl/postprocessor/ffmpeg.py",
+        "youtube_dl/utils.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/postprocessor/ffmpeg.py",
+        "youtube_dl/utils.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "youtube-dl/16",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "68d43a61b552007a718894967b869c0f1d8ff00f",
+          "head": "3869028ffb6be6ab719e5cf1004276dfdfd1216d",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "ChangeLog",
+              "status": "modified"
+            },
+            {
+              "path": "test/test_utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/postprocessor/ffmpeg.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/utils.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "68d43a61b552007a718894967b869c0f1d8ff00f",
+          "path": "LICENSE",
+          "blob_sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec",
+          "type": "Unlicense/public-domain notice"
+        },
+        {
+          "ref": "3869028ffb6be6ab719e5cf1004276dfdfd1216d",
+          "path": "LICENSE",
+          "blob_sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec",
+          "type": "Unlicense/public-domain notice"
+        }
+      ],
+      "upstream_fix_title": "[utils] Use bytes-like objects in dfxp2srt",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 16,
+      "case": "black/20",
+      "upstream": "https://github.com/psf/black",
+      "base": "2e52a2b3ecc0fe025439c3db05a4457ab14f167b",
+      "fixed": "06e95b1e9bcd43c4574840f8174ba4b2c5d281bd",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_black.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "black.py"
+      ],
+      "all_patch_paths": [
+        "black.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "black/20",
+        "repo": "psf/black",
+        "compare": {
+          "base": "2e52a2b3ecc0fe025439c3db05a4457ab14f167b",
+          "head": "06e95b1e9bcd43c4574840f8174ba4b2c5d281bd",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "README.md",
+              "status": "modified"
+            },
+            {
+              "path": "black.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_black.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 17,
+      "case": "scrapy/2",
+      "upstream": "https://github.com/scrapy/scrapy",
+      "base": "f02c3d1dcf3e4880388d19e961e7911be5dc54ff",
+      "fixed": "439a3e59b8e858441f8d97dbc32f398db392330d",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_utils_datatypes.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "scrapy/utils/datatypes.py"
+      ],
+      "all_patch_paths": [
+        "scrapy/utils/datatypes.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "scrapy/2",
+        "repo": "scrapy/scrapy",
+        "compare": {
+          "base": "f02c3d1dcf3e4880388d19e961e7911be5dc54ff",
+          "head": "439a3e59b8e858441f8d97dbc32f398db392330d",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "scrapy/utils/datatypes.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_utils_datatypes.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 18,
+      "case": "keras/20",
+      "upstream": "https://github.com/keras-team/keras",
+      "base": "76da5f0a21ca98e4bf6706e182fb825243e76204",
+      "fixed": "6dd087ab73b09e449144ff17450cc14f981b9ac2",
+      "python_version": "3.7.3",
+      "test_path_metadata": "tests/keras/layers/convolutional_test.py",
+      "patch_file_count": 5,
+      "probable_python_source_paths": [
+        "keras/backend/cntk_backend.py",
+        "keras/backend/tensorflow_backend.py",
+        "keras/backend/theano_backend.py",
+        "keras/layers/convolutional.py",
+        "keras/utils/conv_utils.py"
+      ],
+      "all_patch_paths": [
+        "keras/backend/cntk_backend.py",
+        "keras/backend/tensorflow_backend.py",
+        "keras/backend/theano_backend.py",
+        "keras/layers/convolutional.py",
+        "keras/utils/conv_utils.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "keras/20",
+        "repo": "keras-team/keras",
+        "compare": {
+          "base": "76da5f0a21ca98e4bf6706e182fb825243e76204",
+          "head": "6dd087ab73b09e449144ff17450cc14f981b9ac2",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "keras/backend/cntk_backend.py",
+              "status": "modified"
+            },
+            {
+              "path": "keras/backend/tensorflow_backend.py",
+              "status": "modified"
+            },
+            {
+              "path": "keras/backend/theano_backend.py",
+              "status": "modified"
+            },
+            {
+              "path": "keras/layers/convolutional.py",
+              "status": "modified"
+            },
+            {
+              "path": "keras/utils/conv_utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/keras/layers/convolutional_test.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "76da5f0a21ca98e4bf6706e182fb825243e76204",
+          "path": "LICENSE",
+          "blob_sha": "aa8e4be09520416fd4d7baf1d3bc965e47eb14f9",
+          "type": "MIT-style"
+        },
+        {
+          "ref": "6dd087ab73b09e449144ff17450cc14f981b9ac2",
+          "path": "LICENSE",
+          "blob_sha": "aa8e4be09520416fd4d7baf1d3bc965e47eb14f9",
+          "type": "MIT-style"
+        }
+      ],
+      "upstream_fix_title": "[P, RELNOTES] Conv2DTranspose supports dilation (#11029)",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 19,
+      "case": "thefuck/9",
+      "upstream": "https://github.com/nvbn/thefuck",
+      "base": "ce6b82c92d78ae283cb3db001766b76f6647bc47",
+      "fixed": "feb36ede5c518fdc3b6eddf945b2d8b1e2294d15",
+      "python_version": "3.7.0",
+      "test_path_metadata": "tests/rules/test_git_push.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "thefuck/rules/git_push.py"
+      ],
+      "all_patch_paths": [
+        "thefuck/rules/git_push.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "thefuck/9",
+        "repo": "nvbn/thefuck",
+        "compare": {
+          "base": "ce6b82c92d78ae283cb3db001766b76f6647bc47",
+          "head": "feb36ede5c518fdc3b6eddf945b2d8b1e2294d15",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "tests/rules/test_git_push.py",
+              "status": "modified"
+            },
+            {
+              "path": "thefuck/rules/git_push.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 20,
+      "case": "youtube-dl/32",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "bf951c5e29548cfed80480389762edd29fcc8825",
+      "fixed": "609a61e3e6fffce3d45e845f33ae2c5fa2d432ac",
+      "python_version": "3.7.4",
+      "test_path_metadata": "test/test_utils.py",
+      "patch_file_count": 2,
+      "probable_python_source_paths": [
+        "youtube_dl/extractor/npo.py",
+        "youtube_dl/utils.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/extractor/npo.py",
+        "youtube_dl/utils.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "youtube-dl/32",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "bf951c5e29548cfed80480389762edd29fcc8825",
+          "head": "609a61e3e6fffce3d45e845f33ae2c5fa2d432ac",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "test/test_utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/extractor/npo.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/utils.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "bf951c5e29548cfed80480389762edd29fcc8825",
+          "path": "LICENSE",
+          "blob_sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec",
+          "type": "Unlicense/public-domain notice"
+        },
+        {
+          "ref": "609a61e3e6fffce3d45e845f33ae2c5fa2d432ac",
+          "path": "LICENSE",
+          "blob_sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec",
+          "type": "Unlicense/public-domain notice"
+        }
+      ],
+      "upstream_fix_title": "[npo] Improve npo.nl (Fixes #4173)",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 21,
+      "case": "pandas/169",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "4d9016e",
+      "fixed": "01babb590cb15ef5c6e9ad890ea580a5112e6999",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/frame/test_quantile.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/frame.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/frame.py"
+      ],
+      "status": "blocked_exact_pair",
+      "upstream_comparison": {
+        "case": "pandas/169",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "head": "01babb590cb15ef5c6e9ad890ea580a5112e6999"
+        },
+        "error": [
+          "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#compare-two-commits\",\"status\":\"404\"}"
+        ]
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Exact upstream comparison unavailable (404); benchmark metadata not sufficient, no substitution of another base."
+    },
+    {
+      "rank": 22,
+      "case": "luigi/25",
+      "upstream": "https://github.com/spotify/luigi",
+      "base": "d7ec31609c88503391d12d65b6037f397feff816",
+      "fixed": "040bbc9ef8d1703b64d13c60f271fded63e13601",
+      "python_version": "3.8.3",
+      "test_path_metadata": "test/contrib/redshift_test.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "luigi/contrib/redshift.py"
+      ],
+      "all_patch_paths": [
+        "luigi/contrib/redshift.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "luigi/25",
+        "repo": "spotify/luigi",
+        "compare": {
+          "base": "d7ec31609c88503391d12d65b6037f397feff816",
+          "head": "040bbc9ef8d1703b64d13c60f271fded63e13601",
+          "status": "ahead",
+          "ahead": 3,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "luigi/contrib/redshift.py",
+              "status": "modified"
+            },
+            {
+              "path": "test/contrib/redshift_test.py",
+              "status": "added"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Exact upstream multi-commit range resolved, but total changed paths contain only one ordinary implementation path."
+    },
+    {
+      "rank": 23,
+      "case": "youtube-dl/10",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "85d586617750d38d742a24f141b099f6b898d269",
+      "fixed": "d305dd73a3d6927f0a2c63d08662a183fa173833",
+      "python_version": "3.7.0",
+      "test_path_metadata": "test/test_utils.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "youtube-dl/10",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "85d586617750d38d742a24f141b099f6b898d269",
+          "head": "d305dd73a3d6927f0a2c63d08662a183fa173833",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "test/test_utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/utils.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 24,
+      "case": "spacy/6",
+      "upstream": "https://github.com/explosion/spaCy",
+      "base": "6b874ef09611ac32ad038203423d44087cbeb3ae",
+      "fixed": "afe4a428f78abe45d6104d74ef42a066570fa43d",
+      "python_version": "3.7.7",
+      "test_path_metadata": "spacy/tests/pipeline/test_analysis.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "spacy/language.py"
+      ],
+      "all_patch_paths": [
+        "spacy/language.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "spacy/6",
+        "repo": "explosion/spaCy",
+        "compare": {
+          "base": "6b874ef09611ac32ad038203423d44087cbeb3ae",
+          "head": "afe4a428f78abe45d6104d74ef42a066570fa43d",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "spacy/language.py",
+              "status": "modified"
+            },
+            {
+              "path": "spacy/tests/pipeline/test_analysis.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 25,
+      "case": "scrapy/37",
+      "upstream": "https://github.com/scrapy/scrapy",
+      "base": "1d5c270ce8caf954ce83c8db262e2a35707e0c5e",
+      "fixed": "f701f5b0db10faef08e4ed9a21b98fd72f9cfc9a",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_http_request.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "scrapy/http/request/__init__.py"
+      ],
+      "all_patch_paths": [
+        "scrapy/http/request/__init__.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "scrapy/37",
+        "repo": "scrapy/scrapy",
+        "compare": {
+          "base": "1d5c270ce8caf954ce83c8db262e2a35707e0c5e",
+          "head": "f701f5b0db10faef08e4ed9a21b98fd72f9cfc9a",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "scrapy/http/request/__init__.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_http_request.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 26,
+      "case": "pandas/136",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "3954fa7",
+      "fixed": "6241b9d3b3b8fd688cf32e45539719f1b9ec25c1",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/reshape/merge/test_merge_asof.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/reshape/merge.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/reshape/merge.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/136",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "3954fa7b3c10729eb7fd5a13a92bf03e11e49b17",
+          "head": "6241b9d3b3b8fd688cf32e45539719f1b9ec25c1",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.0.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/reshape/merge.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/reshape/merge/test_merge_asof.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 27,
+      "case": "pandas/160",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "489d1ff",
+      "fixed": "fb62fcf91c874e9c24fa83693c4e6e613f35f864",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/test_expressions.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/computation/expressions.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/computation/expressions.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/160",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "489d1ff8a1683f7f5549108dc7b04e43b5f32965",
+          "head": "fb62fcf91c874e9c24fa83693c4e6e613f35f864",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v0.25.1.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/computation/expressions.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/test_expressions.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 28,
+      "case": "fastapi/5",
+      "upstream": "https://github.com/tiangolo/fastapi",
+      "base": "7cea84b74ca3106a7f861b774e9d215e5228728f",
+      "fixed": "75a07f24bf01a31225ee687f3e2b3fc1981b67ab",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_filter_pydantic_sub_model.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "fastapi/utils.py"
+      ],
+      "all_patch_paths": [
+        "fastapi/utils.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "fastapi/5",
+        "repo": "fastapi/fastapi",
+        "compare": {
+          "base": "7cea84b74ca3106a7f861b774e9d215e5228728f",
+          "head": "75a07f24bf01a31225ee687f3e2b3fc1981b67ab",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "fastapi/utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_filter_pydantic_sub_model.py",
+              "status": "added"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 29,
+      "case": "fastapi/10",
+      "upstream": "https://github.com/tiangolo/fastapi",
+      "base": "b77a43bcac3ec8e7edbe82543e777c60ae85c178",
+      "fixed": "38495fffa560fa57a8f0e6437d8e43c36c8e5612",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_skip_defaults.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "fastapi/routing.py"
+      ],
+      "all_patch_paths": [
+        "fastapi/routing.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "fastapi/10",
+        "repo": "fastapi/fastapi",
+        "compare": {
+          "base": "b77a43bcac3ec8e7edbe82543e777c60ae85c178",
+          "head": "38495fffa560fa57a8f0e6437d8e43c36c8e5612",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "fastapi/routing.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_skip_defaults.py",
+              "status": "added"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 30,
+      "case": "youtube-dl/22",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "1bd05345ea4b91598ec04b8e0d33fd14f9e2eddc",
+      "fixed": "db13c16ef8968613680e2bbc85f373c3e74faf98",
+      "python_version": "3.7.4",
+      "test_path_metadata": "test/test_YoutubeDL.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "youtube-dl/22",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "1bd05345ea4b91598ec04b8e0d33fd14f9e2eddc",
+          "head": "db13c16ef8968613680e2bbc85f373c3e74faf98",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "test/test_YoutubeDL.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/utils.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 31,
+      "case": "keras/19",
+      "upstream": "https://github.com/keras-team/keras",
+      "base": "f9210387088fe91b5bc8999cf0cb41a0fe9eacf6",
+      "fixed": "66f8cc7ac4942f7f9fe0164a2a854a6264b87735",
+      "python_version": "3.7.3",
+      "test_path_metadata": "tests/keras/layers/recurrent_test.py",
+      "patch_file_count": 2,
+      "probable_python_source_paths": [
+        "keras/backend/cntk_backend.py",
+        "keras/layers/recurrent.py"
+      ],
+      "all_patch_paths": [
+        "keras/backend/cntk_backend.py",
+        "keras/layers/recurrent.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "keras/19",
+        "repo": "keras-team/keras",
+        "compare": {
+          "base": "f9210387088fe91b5bc8999cf0cb41a0fe9eacf6",
+          "head": "66f8cc7ac4942f7f9fe0164a2a854a6264b87735",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "keras/backend/cntk_backend.py",
+              "status": "modified"
+            },
+            {
+              "path": "keras/layers/recurrent.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/keras/layers/recurrent_test.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "f9210387088fe91b5bc8999cf0cb41a0fe9eacf6",
+          "path": "LICENSE",
+          "blob_sha": "aa8e4be09520416fd4d7baf1d3bc965e47eb14f9",
+          "type": "MIT-style"
+        },
+        {
+          "ref": "66f8cc7ac4942f7f9fe0164a2a854a6264b87735",
+          "path": "LICENSE",
+          "blob_sha": "aa8e4be09520416fd4d7baf1d3bc965e47eb14f9",
+          "type": "MIT-style"
+        }
+      ],
+      "upstream_fix_title": "Update the RNN cell API to be explicit about output_size. (#11021)",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 32,
+      "case": "youtube-dl/1",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "99036a1298089068dcf80c0985bfcc3f8c24f281",
+      "fixed": "1cc47c667419e0eadc0a6989256ab7b276852adf",
+      "python_version": "3.7.0",
+      "test_path_metadata": "test/test_utils.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "youtube-dl/1",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "99036a1298089068dcf80c0985bfcc3f8c24f281",
+          "head": "1cc47c667419e0eadc0a6989256ab7b276852adf",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "test/test_utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/utils.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 33,
+      "case": "thefuck/23",
+      "upstream": "https://github.com/nvbn/thefuck",
+      "base": "4129ff2717cc6e6fa51d70cc4e6c31d56ef8e2c9",
+      "fixed": "9a02e821cdc58a4aba2c0acc521fb25cacab87a5",
+      "python_version": "3.7.0",
+      "test_path_metadata": "tests/test_utils.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "thefuck/utils.py"
+      ],
+      "all_patch_paths": [
+        "thefuck/utils.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "thefuck/23",
+        "repo": "nvbn/thefuck",
+        "compare": {
+          "base": "4129ff2717cc6e6fa51d70cc4e6c31d56ef8e2c9",
+          "head": "9a02e821cdc58a4aba2c0acc521fb25cacab87a5",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "tests/test_utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "thefuck/utils.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 34,
+      "case": "fastapi/16",
+      "upstream": "https://github.com/tiangolo/fastapi",
+      "base": "92c825be6a7362099400c9c3fe8b01ea13add3dc",
+      "fixed": "9745a5d1ae86a7fefacf79bdde8e5dd2d59fa2f4",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_datetime_custom_encoder.py;tests/test_jsonable_encoder.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "fastapi/encoders.py"
+      ],
+      "all_patch_paths": [
+        "fastapi/encoders.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "fastapi/16",
+        "repo": "fastapi/fastapi",
+        "compare": {
+          "base": "92c825be6a7362099400c9c3fe8b01ea13add3dc",
+          "head": "9745a5d1ae86a7fefacf79bdde8e5dd2d59fa2f4",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "fastapi/encoders.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_datetime_custom_encoder.py",
+              "status": "renamed"
+            },
+            {
+              "path": "tests/test_jsonable_encoder.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 35,
+      "case": "pandas/106",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "114d552",
+      "fixed": "e46026ff4669a30192b91e362ce8cdcbc9693870",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/indexes/multi/test_drop.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/indexes/base.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/indexes/base.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/106",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "114d55210a4434e3a0260d3660465eaa8d31ce9c",
+          "head": "e46026ff4669a30192b91e362ce8cdcbc9693870",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.0.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/indexes/base.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/indexes/multi/test_drop.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 36,
+      "case": "tqdm/5",
+      "upstream": "https://github.com/tqdm/tqdm",
+      "base": "19b08ab34fdbfa0275bc5cb2430436c724c7e759",
+      "fixed": "4f340697af69b71850aad496387c9c5aa1904136",
+      "python_version": "3.6.9",
+      "test_path_metadata": "tqdm/tests/tests_tqdm.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "tqdm/_tqdm.py"
+      ],
+      "all_patch_paths": [
+        "tqdm/_tqdm.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "tqdm/5",
+        "repo": "tqdm/tqdm",
+        "compare": {
+          "base": "19b08ab34fdbfa0275bc5cb2430436c724c7e759",
+          "head": "4f340697af69b71850aad496387c9c5aa1904136",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "tqdm/_tqdm.py",
+              "status": "modified"
+            },
+            {
+              "path": "tqdm/tests/tests_tqdm.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 37,
+      "case": "black/2",
+      "upstream": "https://github.com/psf/black",
+      "base": "c8ca6b2b9ff3510bee12129824cebfc2fc51e5b2",
+      "fixed": "892eddacd215d685e136686b7f629ade70adca83",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_black.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "black.py"
+      ],
+      "all_patch_paths": [
+        "black.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "black/2",
+        "repo": "psf/black",
+        "compare": {
+          "base": "c8ca6b2b9ff3510bee12129824cebfc2fc51e5b2",
+          "head": "892eddacd215d685e136686b7f629ade70adca83",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "black.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/data/fmtonoff4.py",
+              "status": "added"
+            },
+            {
+              "path": "tests/test_black.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 38,
+      "case": "pandas/165",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "9fe8a0f",
+      "fixed": "9b1c005142fed227081dd454eab1a414168d458e",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/arithmetic/test_datetime64.py",
+      "patch_file_count": 3,
+      "probable_python_source_paths": [
+        "pandas/core/arrays/datetimelike.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/arrays/datetimelike.py",
+        "pandas/tests/arithmetic/test_period.py",
+        "pandas/tests/arithmetic/test_timedelta64.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/165",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "9fe8a0ffaed2f4df3f49a61c9d680d8a87497a90",
+          "head": "9b1c005142fed227081dd454eab1a414168d458e",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "pandas/core/arrays/datetimelike.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/arithmetic/test_datetime64.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/arithmetic/test_period.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/arithmetic/test_timedelta64.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "9fe8a0ffaed2f4df3f49a61c9d680d8a87497a90",
+          "path": "LICENSE",
+          "blob_sha": "924de26253bf437fe14610f9fdcf537935b1b3ac",
+          "type": "BSD-family"
+        },
+        {
+          "ref": "9b1c005142fed227081dd454eab1a414168d458e",
+          "path": "LICENSE",
+          "blob_sha": "924de26253bf437fe14610f9fdcf537935b1b3ac",
+          "type": "BSD-family"
+        }
+      ],
+      "upstream_fix_title": "BUG: fix+test DTA/TDA/PA add/sub Index (#27726)",
+      "reason": "One ordinary implementation path; remaining changes are tests."
+    },
+    {
+      "rank": 39,
+      "case": "pandas/155",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "4252ab7",
+      "fixed": "0bde7cedf46209a9fd4fa8c7f9fbce8b49aa78cd",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/window/test_rolling.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/window/rolling.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/window/rolling.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/155",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "4252ab7718b06820ce485b8136294616e34ab168",
+          "head": "0bde7cedf46209a9fd4fa8c7f9fbce8b49aa78cd",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.0.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/window/rolling.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/window/test_rolling.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 40,
+      "case": "youtube-dl/13",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "6945b9e78f38284eb4e440b7badea2fc60b66c2f",
+      "fixed": "fad4ceb53404227f471af2f3544c4c14a5df4acb",
+      "python_version": "3.7.4",
+      "test_path_metadata": "test/test_utils.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/utils.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "youtube-dl/13",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "6945b9e78f38284eb4e440b7badea2fc60b66c2f",
+          "head": "fad4ceb53404227f471af2f3544c4c14a5df4acb",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "test/test_utils.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/utils.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 41,
+      "case": "scrapy/12",
+      "upstream": "https://github.com/scrapy/scrapy",
+      "base": "34e7dadf38ba1796094c0c76e92ea8d9837681cc",
+      "fixed": "2c9a38d1f54a12c33d7c9a19e021c840c4a32dee",
+      "python_version": "3.8.3",
+      "test_path_metadata": "tests/test_selector.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "scrapy/selector/unified.py"
+      ],
+      "all_patch_paths": [
+        "scrapy/selector/unified.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "scrapy/12",
+        "repo": "scrapy/scrapy",
+        "compare": {
+          "base": "34e7dadf38ba1796094c0c76e92ea8d9837681cc",
+          "head": "2c9a38d1f54a12c33d7c9a19e021c840c4a32dee",
+          "status": "ahead",
+          "ahead": 2,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "scrapy/selector/unified.py",
+              "status": "modified"
+            },
+            {
+              "path": "tests/test_selector.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Exact upstream multi-commit range resolved, but total changed paths contain only one ordinary implementation path."
+    },
+    {
+      "rank": 42,
+      "case": "tqdm/3",
+      "upstream": "https://github.com/tqdm/tqdm",
+      "base": "c2599e3cd6087429f48bae34347ec5d2473c8392",
+      "fixed": "73962a47026dd980ac0758820efc9c41cbf938e0",
+      "python_version": "3.6.9",
+      "test_path_metadata": "tqdm/tests/tests_tqdm.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "tqdm/_tqdm.py"
+      ],
+      "all_patch_paths": [
+        "tqdm/_tqdm.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "tqdm/3",
+        "repo": "tqdm/tqdm",
+        "compare": {
+          "base": "c2599e3cd6087429f48bae34347ec5d2473c8392",
+          "head": "73962a47026dd980ac0758820efc9c41cbf938e0",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "tqdm/_tqdm.py",
+              "status": "modified"
+            },
+            {
+              "path": "tqdm/tests/tests_tqdm.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 43,
+      "case": "luigi/20",
+      "upstream": "https://github.com/spotify/luigi",
+      "base": "b958140c2ec838e590a5be02dbac7414d5d0bf17",
+      "fixed": "c3d685e2b03369aab6f4d86ed1c95169c1c2c217",
+      "python_version": "3.8.3",
+      "test_path_metadata": "test/task_test.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "luigi/task.py"
+      ],
+      "all_patch_paths": [
+        "luigi/task.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "luigi/20",
+        "repo": "spotify/luigi",
+        "compare": {
+          "base": "b958140c2ec838e590a5be02dbac7414d5d0bf17",
+          "head": "c3d685e2b03369aab6f4d86ed1c95169c1c2c217",
+          "status": "ahead",
+          "ahead": 3,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "luigi/task.py",
+              "status": "modified"
+            },
+            {
+              "path": "test/task_test.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Exact upstream multi-commit range resolved, but total changed paths contain only one ordinary implementation path."
+    },
+    {
+      "rank": 44,
+      "case": "pandas/59",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "292a993",
+      "fixed": "8dd9fabd2ad9104e747084437b9ad436d5be087a",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/window/test_pairwise.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/window/rolling.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/window/rolling.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/59",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "292a993d11decee64941c77472711f0d54777ac0",
+          "head": "8dd9fabd2ad9104e747084437b9ad436d5be087a",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.0.2.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/window/rolling.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/window/test_pairwise.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 45,
+      "case": "pandas/107",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "47ac4b3",
+      "fixed": "fa4949f27ccfbc255bb8dbcd5ec5464b8663f1d2",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/frame/test_combine_concat.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/frame.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/frame.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/107",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "47ac4b37a5e2677ea3eb9d1c58f9f23d57859673",
+          "head": "fa4949f27ccfbc255bb8dbcd5ec5464b8663f1d2",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.0.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/frame.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/frame/test_combine_concat.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 46,
+      "case": "tornado/16",
+      "upstream": "https://github.com/tornadoweb/tornado",
+      "base": "b450ff270df0395ee80f4ee5896a92bfe7f9b6ae",
+      "fixed": "d1676810ef5972c4defb0a710a1d8f8a0018983b",
+      "python_version": "3.7.0",
+      "test_path_metadata": "tornado/test/gen_test.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "tornado/gen.py"
+      ],
+      "all_patch_paths": [
+        "tornado/gen.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "tornado/16",
+        "repo": "tornadoweb/tornado",
+        "compare": {
+          "base": "b450ff270df0395ee80f4ee5896a92bfe7f9b6ae",
+          "head": "d1676810ef5972c4defb0a710a1d8f8a0018983b",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "tornado/gen.py",
+              "status": "modified"
+            },
+            {
+              "path": "tornado/test/gen_test.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 47,
+      "case": "pandas/108",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "20e4c18",
+      "fixed": "53a0dfd41a65a33dd7b0963734b24c749212e625",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/dtypes/cast/test_infer_dtype.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/dtypes/cast.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/dtypes/cast.py"
+      ],
+      "status": "blocked_exact_pair",
+      "upstream_comparison": {
+        "case": "pandas/108",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "head": "53a0dfd41a65a33dd7b0963734b24c749212e625"
+        },
+        "error": [
+          "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#compare-two-commits\",\"status\":\"404\"}"
+        ]
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Exact upstream comparison unavailable (404); benchmark metadata not sufficient, no substitution of another base."
+    },
+    {
+      "rank": 48,
+      "case": "pandas/8",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "ddbeca6",
+      "fixed": "d09f20e29bdfa82f5efc071986e2633001d552f6",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/frame/methods/test_replace.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/internals/blocks.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/internals/blocks.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/8",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "ddbeca610f0064f8860aa428db3df2e6d22cb833",
+          "head": "d09f20e29bdfa82f5efc071986e2633001d552f6",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.1.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/internals/blocks.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/frame/methods/test_replace.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 49,
+      "case": "tornado/6",
+      "upstream": "https://github.com/tornadoweb/tornado",
+      "base": "fb74e4816ccfa7fc6a7abd8c8aab1f415cfc1b13",
+      "fixed": "2905ee4fb3c283d40b10f609359e189c83a0dc06",
+      "python_version": "3.7.0",
+      "test_path_metadata": "tornado/test/asyncio_test.py",
+      "patch_file_count": 2,
+      "probable_python_source_paths": [
+        "tornado/ioloop.py",
+        "tornado/platform/asyncio.py"
+      ],
+      "all_patch_paths": [
+        "tornado/ioloop.py",
+        "tornado/platform/asyncio.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "tornado/6",
+        "repo": "tornadoweb/tornado",
+        "compare": {
+          "base": "fb74e4816ccfa7fc6a7abd8c8aab1f415cfc1b13",
+          "head": "2905ee4fb3c283d40b10f609359e189c83a0dc06",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "tornado/ioloop.py",
+              "status": "modified"
+            },
+            {
+              "path": "tornado/platform/asyncio.py",
+              "status": "modified"
+            },
+            {
+              "path": "tornado/test/asyncio_test.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "fb74e4816ccfa7fc6a7abd8c8aab1f415cfc1b13",
+          "path": "LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "type": "Apache-2.0"
+        },
+        {
+          "ref": "2905ee4fb3c283d40b10f609359e189c83a0dc06",
+          "path": "LICENSE",
+          "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "type": "Apache-2.0"
+        }
+      ],
+      "upstream_fix_title": "asyncio: Fix a leak when event loops are created and destroyed",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 50,
+      "case": "pandas/100",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "8806ed7",
+      "fixed": "2b1b3da4c68fdaf9637d12706c5ba3de1a9b20de",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/frame/methods/test_pct_change.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/generic.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/generic.py"
+      ],
+      "status": "blocked_exact_pair",
+      "upstream_comparison": {
+        "case": "pandas/100",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "head": "2b1b3da4c68fdaf9637d12706c5ba3de1a9b20de"
+        },
+        "error": [
+          "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#compare-two-commits\",\"status\":\"404\"}"
+        ]
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Exact upstream comparison unavailable (404); benchmark metadata not sufficient, no substitution of another base."
+    },
+    {
+      "rank": 51,
+      "case": "pandas/51",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "4800ab4",
+      "fixed": "ea1d8fadb95fbc7cafe036274006228400817fd4",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/reshape/merge/test_merge.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/indexes/category.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/indexes/category.py"
+      ],
+      "status": "blocked_isolated_regression_not_run",
+      "upstream_comparison": {
+        "case": "pandas/51",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "4800ab4d39bbb64bcbbef24db31517aa57d7d6b3",
+          "head": "ea1d8fadb95fbc7cafe036274006228400817fd4",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.1.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/_libs/join.pyx",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/indexes/category.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/reshape/merge/test_merge.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": [
+        {
+          "ref": "4800ab4d39bbb64bcbbef24db31517aa57d7d6b3",
+          "path": "LICENSE",
+          "blob_sha": "76954a5a339ab03a07bce28961715f047771160d",
+          "type": "BSD-family"
+        },
+        {
+          "ref": "ea1d8fadb95fbc7cafe036274006228400817fd4",
+          "path": "LICENSE",
+          "blob_sha": "76954a5a339ab03a07bce28961715f047771160d",
+          "type": "BSD-family"
+        }
+      ],
+      "upstream_fix_title": "BUG: fix in categorical merges (#32079)",
+      "reason": "Two or more ordinary source paths in upstream pair, license notice retrieved; independent test reproduction and behavior review pending (no safe isolated runtime)."
+    },
+    {
+      "rank": 52,
+      "case": "pandas/156",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "42d6ee7",
+      "fixed": "05cc95971e56b503d4df9911a44cd60a7b74cc79",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/sparse/frame/test_frame.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/sparse/frame.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/sparse/frame.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/156",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "42d6ee7cd1d43dfc2054ec00d82135af87c33574",
+          "head": "05cc95971e56b503d4df9911a44cd60a7b74cc79",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.0.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/sparse/frame.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/sparse/frame/test_frame.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 53,
+      "case": "matplotlib/26",
+      "upstream": "https://github.com/matplotlib/matplotlib",
+      "base": "04d9d28b820af0b4df230a3c67314ed5b0af8fdd",
+      "fixed": "557375ff91f64c1b827f6014da2d369513a69316",
+      "python_version": "3.6.9",
+      "test_path_metadata": "lib/matplotlib/tests/test_axes.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "lib/matplotlib/axis.py"
+      ],
+      "all_patch_paths": [
+        "lib/matplotlib/axis.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "matplotlib/26",
+        "repo": "matplotlib/matplotlib",
+        "compare": {
+          "base": "04d9d28b820af0b4df230a3c67314ed5b0af8fdd",
+          "head": "557375ff91f64c1b827f6014da2d369513a69316",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "lib/matplotlib/axis.py",
+              "status": "modified"
+            },
+            {
+              "path": "lib/matplotlib/tests/test_axes.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 54,
+      "case": "pandas/27",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "6658d89",
+      "fixed": "13dc13f12c0fca943979cde065b7484bb0e40d66",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/indexes/datetimes/test_to_period.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/arrays/datetimes.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/arrays/datetimes.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/27",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "6658d899bfb20aff8f1ab6d495cf3c229cd5c77a",
+          "head": "13dc13f12c0fca943979cde065b7484bb0e40d66",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.1.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/arrays/datetimes.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/indexes/datetimes/test_to_period.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 55,
+      "case": "youtube-dl/12",
+      "upstream": "https://github.com/ytdl-org/youtube-dl",
+      "base": "435e382423f860aca82a58d7c3db58cbfa242b40",
+      "fixed": "e118a8794ffe5a3a414afd489726f34d753b0b23",
+      "python_version": "3.7.4",
+      "test_path_metadata": "test/test_YoutubeDL.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "youtube_dl/YoutubeDL.py"
+      ],
+      "all_patch_paths": [
+        "youtube_dl/YoutubeDL.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "youtube-dl/12",
+        "repo": "ytdl-org/youtube-dl",
+        "compare": {
+          "base": "435e382423f860aca82a58d7c3db58cbfa242b40",
+          "head": "e118a8794ffe5a3a414afd489726f34d753b0b23",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "test/test_YoutubeDL.py",
+              "status": "modified"
+            },
+            {
+              "path": "youtube_dl/YoutubeDL.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 56,
+      "case": "pandas/124",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "deceebe",
+      "fixed": "5a0f7e9e03976020ba52a7473f90cb1c8a4354c0",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/test_strings.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/strings.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/strings.py"
+      ],
+      "status": "blocked_exact_pair",
+      "upstream_comparison": {
+        "case": "pandas/124",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "head": "5a0f7e9e03976020ba52a7473f90cb1c8a4354c0"
+        },
+        "error": [
+          "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#compare-two-commits\",\"status\":\"404\"}"
+        ]
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Exact upstream comparison unavailable (404); benchmark metadata not sufficient, no substitution of another base."
+    },
+    {
+      "rank": 57,
+      "case": "pandas/38",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "c81d90f",
+      "fixed": "e7ee418fa7a519225203fef23481c5fa35834dc3",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/frame/test_reshape.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/reshape/reshape.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/reshape/reshape.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/38",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "c81d90f076016d6947c43e7fc302f500d526c96b",
+          "head": "e7ee418fa7a519225203fef23481c5fa35834dc3",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.1.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/reshape/reshape.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/frame/test_reshape.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 58,
+      "case": "pandas/10",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "de8ca78",
+      "fixed": "e1ee2b0679e5999c993a787606d30e75faaba7a2",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/series/methods/test_update.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/internals/blocks.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/internals/blocks.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/10",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "de8ca78921fa6aa003a047a14ffaa03a5f3b86ac",
+          "head": "e1ee2b0679e5999c993a787606d30e75faaba7a2",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v1.1.0.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/internals/blocks.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/series/methods/test_update.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 59,
+      "case": "pandas/162",
+      "upstream": "https://github.com/pandas-dev/pandas",
+      "base": "341043d",
+      "fixed": "640d9e1f5fe8ab64d1f6496b8216c28185e53225",
+      "python_version": "3.8.3",
+      "test_path_metadata": "pandas/tests/reshape/test_pivot.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "pandas/core/reshape/pivot.py"
+      ],
+      "all_patch_paths": [
+        "pandas/core/reshape/pivot.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "pandas/162",
+        "repo": "pandas-dev/pandas",
+        "compare": {
+          "base": "341043d25e38f6f6f84b4609b2ab7feb96df7789",
+          "head": "640d9e1f5fe8ab64d1f6496b8216c28185e53225",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "doc/source/whatsnew/v0.25.1.rst",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/core/reshape/pivot.py",
+              "status": "modified"
+            },
+            {
+              "path": "pandas/tests/reshape/test_pivot.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    },
+    {
+      "rank": 60,
+      "case": "matplotlib/22",
+      "upstream": "https://github.com/matplotlib/matplotlib",
+      "base": "a87cd8a4c43688137155accdc57ed64fb95e2d40",
+      "fixed": "2349d826a170a10510d1ee8be02eaff51f7ee89f",
+      "python_version": "3.8.1",
+      "test_path_metadata": "lib/matplotlib/tests/test_axes.py",
+      "patch_file_count": 1,
+      "probable_python_source_paths": [
+        "lib/matplotlib/axes/_axes.py"
+      ],
+      "all_patch_paths": [
+        "lib/matplotlib/axes/_axes.py"
+      ],
+      "status": "excluded_fewer_than_two_ordinary_source_files",
+      "upstream_comparison": {
+        "case": "matplotlib/22",
+        "repo": "matplotlib/matplotlib",
+        "compare": {
+          "base": "a87cd8a4c43688137155accdc57ed64fb95e2d40",
+          "head": "2349d826a170a10510d1ee8be02eaff51f7ee89f",
+          "status": "ahead",
+          "ahead": 1,
+          "behind": 0,
+          "too_large": null,
+          "paths": [
+            {
+              "path": "lib/matplotlib/axes/_axes.py",
+              "status": "modified"
+            },
+            {
+              "path": "lib/matplotlib/tests/test_axes.py",
+              "status": "modified"
+            }
+          ]
+        },
+        "error": null
+      },
+      "license_at_both_revisions": null,
+      "upstream_fix_title": null,
+      "reason": "Verified upstream change list has fewer than two ordinary source paths."
+    }
+  ]
+}
