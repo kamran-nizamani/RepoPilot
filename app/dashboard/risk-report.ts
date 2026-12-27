@@ -21,11 +21,20 @@ export type SecurityResult = {
   findings: RiskFinding[];
 };
 
+export type DependencyCoverage = {
+  checked: number;
+  counted: number;
+  notFound: number;
+  incomplete: number;
+  statuses: {file: string; status: "counted" | "not_found" | "unreadable" | "invalid" | "too_large"}[];
+};
+
 export type DependencyResult = {
   repository: string;
   branch: string;
   commitSha?: string;
   totalDeclared: number;
+  coverage?: DependencyCoverage;
   manifests: { file: string; count: number }[];
 };
 
@@ -72,11 +81,19 @@ export function buildRiskReport(security: SecurityResult, dependencies: Dependen
       branch: dependencies.branch,
       commitSha: normalizedCommit(dependencies.commitSha),
       totalDeclared: dependencies.totalDeclared,
+      coverage: dependencies.coverage ? {
+        checked: dependencies.coverage.checked,
+        counted: dependencies.coverage.counted,
+        notFound: dependencies.coverage.notFound,
+        incomplete: dependencies.coverage.incomplete,
+        statuses: dependencies.coverage.statuses.map(({ file, status }) => ({ file, status })),
+      } : null,
       manifests: dependencies.manifests.map(({ file, count }) => ({ file, count })),
     },
     limitations: [
       "Lightweight static signals only; not a full security audit. No findings does not mean secure.",
-      "Dependency counts are heuristics from selected manifests, not an installed inventory or advisory audit.",
+      "Dependency counts are heuristics from selected root manifests, not an installed inventory or advisory audit. Non-JSON manifests count nonempty, non-#comment lines.",
+      "Missing coverage is unknown. Not found denotes an HTTP 404; incomplete reads and invalid package.json files are excluded from counts.",
       riskSnapshotStatus(security, dependencies) === "same_revision"
         ? "Security and dependency results identify the same immutable commit."
         : "Compare commit identities and snapshot status; separate scans are not guaranteed to be pinned to the same commit.",

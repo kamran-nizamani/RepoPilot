@@ -29,7 +29,7 @@ const request = (url = repoUrl) => new Request("http://localhost/api/risk", {
   method: "POST", body: JSON.stringify({ repoUrl: url })
 });
 
-function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = false, movingBranch = false, manifestFailure = false } = {}) {
+function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = false, movingBranch = false, manifestFailure = false, manifestResponses = {} } = {}) {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url, options) => {
     calls.push(String(url));
@@ -46,6 +46,9 @@ function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = fal
       return json({ tree: [{ type: "blob", path: "src/app.js" }], truncated: false });
     if (url === raw + "/" + commit + "/src/app.js")
       return new Response("eval(input)");
+    const manifest = String(url).split("/").at(-1);
+    if (String(url).startsWith(raw + "/" + commit + "/") && Object.hasOwn(manifestResponses, manifest))
+      return manifestResponses[manifest]();
     if (url === raw + "/" + commit + "/package.json") {
       if (manifestFailure) throw Error("Manifest transport failed");
       return json({ dependencies: { example: "1.0.0" }, description: "SYNTHETIC_RAW_MANIFEST" });
@@ -133,15 +136,92 @@ test("combined risk route resolves a moving branch only once and pins both reade
   assert.ok(rawCalls.every(url => url.startsWith(raw + "/" + commit + "/")));
 });
 
-test("combined route returns an error rather than a partially successful response", async t => {
-  for (const options of [{ wrongTree: true }, { manifestFailure: true }]) {
-    setup(t, options);
-    const response = await risk(request());
-    assert.equal(response.status, 500);
-    const result = await response.json();
-    assert.match(result.error, /tree did not match|Manifest transport failed/);
-    assert.equal(result.security, undefined);
-    assert.equal(result.dependencies, undefined);
+test("combined route rejects a mismatched tree but identifies a manifest transport failure", async t => {
+  setup(t, { wrongTree: true });
+  const response = await risk(request());
+  assert.equal(response.status, 500);
+  const result = await response.json();
+  assert.match(result.error, /tree did not match/);
+  assert.equal(result.security, undefined);
+  assert.equal(result.dependencies, undefined);
+  t.mock.restoreAll();
+  setup(t, { manifestFailure: true });
+  const partial = await risk(request());
+  assert.equal(partial.status, 200);
+  const report = await partial.json();
+  assert.equal(report.dependencies.coverage.incomplete, 1);
+  assert.equal(report.dependencies.coverage.statuses[0].status, "unreadable");
+  assert.equal(report.security.scanned, 1);
+});
+
+test("manifest coverage distinguishes incomplete reads from valid zero and not found", async t => {
+  const manifestResponses = {
+    "package.json": () => new Response("{broken"),
+    "requirements.txt": () => new Response("", { status: 429 }),
+    "pyproject.toml": () => new Response("# no counted entries"),
+    "go.mod": () => new Response("missing", { status: 404 }),
+    "Cargo.toml": () => { throw Error("fixture transport failure"); },
+    "pom.xml": () => new Response("x".repeat(262145)),
+  };
+  setup(t, { manifestResponses });
+  const res = await risk(request());
+  assert.equal(res.status, 200);
+  const { dependencies: d, security: s } = await res.json();
+  assert.equal(s.scanned, 1);
+  assert.equal(d.totalDeclared, 0);
+  assert.deepEqual(d.manifests, [{ file: "pyproject.toml", count: 0 }]);
+  assert.deepEqual(d.coverage, {
+    checked: 6, counted: 1, notFound: 1, incomplete: 4,
+    statuses: [
+      { file: "package.json", status: "invalid" },
+      { file: "requirements.txt", status: "unreadable" },
+      { file: "pyproject.toml", status: "counted" },
+      { file: "go.mod", status: "not_found" },
+      { file: "Cargo.toml", status: "unreadable" },
+      { file: "pom.xml", status: "too_large" },
+    ],
+  });
+});
+
+test("standalone dependency route counts valid empty package objects but rejects invalid shapes", async t => {
+  for (const [text, status, count] of [
+    ["{}", "counted", 0],
+    ['{"dependencies":{"a":"1"},"devDependencies":{"a":"2","b":"3"}}', "counted", 2],
+    ["[]", "invalid", 0],
+    ["null", "invalid", 0],
+    ['{"dependencies":[]}', "invalid", 0],
+    ['{"dependencies":{"a":1}}', "invalid", 0],
+  ]) {
+    setup(t, { manifestResponses: { "package.json": () => new Response(text) } });
+    const response = await dependencies(request());
+    assert.equal(response.status, 200);
+    const report = await response.json();
+    assert.equal(report.coverage.statuses[0].status, status);
+    assert.equal(report.totalDeclared, count);
+    assert.equal(report.manifests.length, status === "counted" ? 1 : 0);
+    if (status === "counted") assert.equal(report.manifests[0].preview, text);
     t.mock.restoreAll();
   }
+});
+
+test("manifest byte budget cancels oversized streams and accepts exact byte limit", async t => {
+  let cancelled = false, pulls = 0;
+  const stream = new ReadableStream({
+    pull(controller) {
+      pulls++;
+      controller.enqueue(new Uint8Array(131073).fill(120));
+    },
+    cancel() { cancelled = true; },
+  });
+  setup(t, { manifestResponses: {
+    "requirements.txt": () => new Response(stream),
+    "go.mod": () => new Response("é".repeat(131072)),
+  } });
+  const response = await dependencies(request());
+  assert.equal(response.status, 200);
+  const report = await response.json();
+  assert.equal(report.coverage.statuses[1].status, "too_large");
+  assert.equal(report.coverage.statuses[3].status, "counted");
+  assert.ok(cancelled);
+  assert.ok(pulls <= 3);
 });
