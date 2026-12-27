@@ -70,10 +70,10 @@ RepoPilot is intentionally approval-gated.
 Repository source is retrieved for analysis. No GitHub write is performed.
 
 ### AI phase
-The model receives only retrieved repository evidence and is instructed not to invent files or claim execution it did not perform.
+AI generation requires the separate single-operator bearer token. The model receives only retrieved repository evidence and is instructed not to invent files or claim execution it did not perform.
 
 ### Approval phase
-A user must explicitly approve a proposed patch before the GitHub write endpoint accepts it.
+The GitHub write endpoint requires operator authentication and an explicit approval flag. The UI requires patch review before sending approval. This is a single-operator access boundary, not cryptographic per-patch consent or multi-user authorization.
 
 ### Write phase
 Approved changes are written to a separate branch. Before updating an existing file, RepoPilot verifies that the proposed oldText still exists in the current file. This helps prevent stale patches from silently overwriting newer work.
@@ -85,6 +85,7 @@ RepoPilot does not automatically merge pull requests.
 Requirements:
 
 - Node.js 24.x
+- A separate randomly generated operator token for privileged AI and write routes
 - Google Gemini API key for AI diagnosis
 - GitHub token only if approved PR creation is required
 
@@ -97,11 +98,12 @@ npm install
 Create .env.local:
 
 ~~~env
+REPOPILOT_OPERATOR_TOKEN=
 GEMINI_API_KEY=your_gemini_key
 GITHUB_TOKEN=your_github_token
 ~~~
 
-Keep these values server-side. Never commit them.
+Generate the operator token locally with `openssl rand -hex 32`, and set it only in server configuration. Do not reuse the Gemini or GitHub key. Enter the operator token in the agent page when using the app over HTTPS (or on localhost). No token is stored by the app in localStorage or sent to Gemini/GitHub. Keep provider keys server-side and never commit any of these values. With no valid operator token configured, `/api/agent`, `/api/propose`, and `/api/apply` reject requests before parsing bodies or calling providers. Public repository inspection stays available.
 
 Start:
 
@@ -122,9 +124,9 @@ npm start
 
 1. Import the repository into Vercel.
 2. Use the Next.js framework preset.
-3. Add GEMINI_API_KEY as a server environment variable.
-4. Add GITHUB_TOKEN only if GitHub write/PR functionality is required.
-5. Deploy.
+3. Configure the separate operator token and GEMINI_API_KEY only for an intended private operator.
+4. Leave GITHUB_TOKEN unset unless a separately reviewed write workflow requires it; restrict its privileges to the intended repository.
+5. Deploy after reviewing the change and confirming access. Do not enable privileged access for a public multi-user service without durable quotas, rate limiting, independent authentication/authorization and spending controls.
 
 No API key should be placed in client-side code.
 
