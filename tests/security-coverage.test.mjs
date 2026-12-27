@@ -119,3 +119,46 @@ test('streaming prefix counts decoded UTF-16 characters and handles split UTF-8/
   assert.equal(exact.truncatedFiles, 0);
   assert.deepEqual(exact.findings.map(f => [f.path, f.line]), [['unicode.js', 2]]);
 });
+
+test('source reads cap simultaneous response bodies at eight without skipping selected files', async () => {
+  const paths = Array.from({length: 24}, (_, i) => String(i).padStart(2, '0') + '.js');
+  let active = 0, peak = 0;
+  const calls = [];
+  const result = await scanFiles(candidates(...paths), async path => {
+    calls.push(path);
+    active++;
+    peak = Math.max(peak, active);
+    return new Response(new ReadableStream({
+      async pull(controller) {
+        await new Promise(resolve => setTimeout(resolve, 5));
+        active--;
+        if (path === '09.js') return controller.error(Error('fixture body failure'));
+        const text = path === '23.js' ? 'password = "synthetic-only"' : 'eval(input)\n'.repeat(5);
+        controller.enqueue(new TextEncoder().encode(text));
+        controller.close();
+      },
+    }, { highWaterMark: 0 }));
+  });
+  assert.equal(peak, 8);
+  assert.equal(active, 0);
+  assert.deepEqual(calls, paths);
+  assert.equal(result.eligible, 24);
+  assert.equal(result.attempted, 24);
+  assert.equal(result.scanned, 23);
+  assert.equal(result.failed, 1);
+  assert.equal(result.findingsCapped, true);
+  assert.deepEqual(result.findings.slice(0,1).map(f => [f.severity, f.path]), [['high', '23.js']]);
+  assert.equal(result.findings.length, 100);
+});
+
+test('non-success source responses are cancelled without reading their bodies', async () => {
+  let cancelled = false, pulls = 0;
+  const result = await scanFiles(candidates('missing.js'), async () => new Response(new ReadableStream({
+    pull() { pulls++; },
+    cancel() { cancelled = true; },
+  }, { highWaterMark: 0 }), { status: 429 }));
+  assert.equal(result.failed, 1);
+  assert.equal(result.scanned, 0);
+  assert.equal(cancelled, true);
+  assert.equal(pulls, 0);
+});
