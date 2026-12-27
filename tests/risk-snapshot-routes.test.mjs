@@ -25,8 +25,8 @@ const api = "https://api.github.com/repos/fixture/repo";
 const raw = "https://raw.githubusercontent.com/fixture/repo";
 const branch = "release/main";
 const commit = "a".repeat(40), treeSha = "b".repeat(40);
-const request = (url = repoUrl) => new Request("http://localhost/api/risk", {
-  method: "POST", body: JSON.stringify({ repoUrl: url })
+const request = (url = repoUrl, signal) => new Request("http://localhost/api/risk", {
+  method: "POST", body: JSON.stringify({ repoUrl: url }), signal
 });
 
 function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = false, movingBranch = false, manifestFailure = false, manifestResponses = {}, sourcePaths = ["src/app.js"], sourceResponse } = {}) {
@@ -45,12 +45,12 @@ function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = fal
     if (url === api + "/git/trees/" + encodeURIComponent(branch) + "?recursive=1")
       return json({ tree: [{ type: "blob", path: "src/app.js" }], truncated: false });
     if (sourceResponse && String(url).startsWith(raw + "/" + commit + "/src/"))
-      return sourceResponse(String(url));
+      return sourceResponse(String(url), options);
     if (url === raw + "/" + commit + "/src/app.js")
       return new Response("eval(input)");
     const manifest = String(url).split("/").at(-1);
     if (String(url).startsWith(raw + "/" + commit + "/") && Object.hasOwn(manifestResponses, manifest))
-      return manifestResponses[manifest]();
+      return manifestResponses[manifest](options);
     if (url === raw + "/" + commit + "/package.json") {
       if (manifestFailure) throw Error("Manifest transport failed");
       return json({ dependencies: { example: "1.0.0" }, description: "SYNTHETIC_RAW_MANIFEST" });
@@ -252,4 +252,110 @@ test("combined risk route limits source concurrency including response consumpti
   assert.equal(report.security.scanned, 20);
   assert.equal(report.security.findings.length, 20);
   assert.equal(report.dependencies.totalDeclared, 1);
+});
+
+test("cancelled client request starts no GitHub work", async t => {
+  const calls = setup(t);
+  const controller = new AbortController();
+  controller.abort();
+  for (const route of [risk, security, dependencies]) {
+    const response = await route(request(repoUrl, controller.signal));
+    assert.equal(response.status, 499);
+  }
+  assert.deepEqual(calls, []);
+});
+
+test("deadline before snapshot resolution fails closed with no GitHub reads", async t => {
+  const calls = setup(t);
+  t.mock.method(AbortSignal, "timeout", ms => {
+    assert.equal(ms, 25_000);
+    return AbortSignal.abort(new DOMException("fixture deadline", "TimeoutError"));
+  });
+  for (const route of [risk, security, dependencies]) {
+    const response = await route(request());
+    assert.equal(response.status, 504);
+    assert.match((await response.json()).error, /timed out/i);
+  }
+  assert.deepEqual(calls, []);
+});
+
+test("deadline aborts active response bodies and stops queued pinned reads", async t => {
+  const deadline = new AbortController();
+  t.mock.method(AbortSignal, "timeout", () => deadline.signal);
+  const paths = Array.from({length: 20}, (_, i) => "src/" + i + ".js");
+  let active = 0, started = 0, aborted = 0;
+  const calls = setup(t, {sourcePaths: paths, sourceResponse(url, opts) {
+    started++;
+    if (!opts?.signal) return new Response("eval(input)");
+    active++;
+    const signal = opts.signal;
+    const stream = new ReadableStream({
+      start(controller) {
+        const stop = () => {
+          active--; aborted++;
+          controller.error(signal.reason);
+        };
+        if (signal.aborted) stop();
+        else signal.addEventListener("abort", stop, {once: true});
+      }
+    });
+    if (started === 8) queueMicrotask(() => deadline.abort(new DOMException("fixture deadline", "TimeoutError")));
+    return new Response(stream);
+  }});
+  const response = await risk(request());
+  assert.equal(response.status, 504);
+  const result = await response.json();
+  assert.match(result.error, /timed out/i);
+  assert.equal(result.security, undefined);
+  assert.equal(result.dependencies, undefined);
+  assert.equal(started, 8);
+  assert.equal(aborted, 8);
+  assert.equal(active, 0);
+  assert.equal(calls.filter(x => x.includes("/src/")).length, 8);
+});
+
+test("fatal tree identity failure cancels an in-flight manifest body before returning", async t => {
+  let started = false, completed = false;
+  const calls = setup(t, {wrongTree: true, manifestResponses: {
+    "package.json": opts => {
+      started = true;
+      if (!opts?.signal) return new Response("{}");
+      const signal = opts.signal;
+      return new Response(new ReadableStream({
+        start(controller) {
+          const stop = () => {
+            completed = true;
+            controller.error(signal.reason);
+          };
+          if (signal.aborted) stop();
+          else signal.addEventListener("abort", stop, {once: true});
+        }
+      }));
+    },
+  }});
+  const response = await risk(request());
+  assert.equal(response.status, 500);
+  assert.match((await response.json()).error, /tree did not match/);
+  assert.ok(started);
+  assert.ok(completed);
+  assert.equal(calls.filter(x => x.startsWith(raw)).length, 1);
+});
+
+test("client abort during metadata lookup propagates to the upstream request", async t => {
+  const client = new AbortController();
+  let aborted = false;
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    calls++;
+    const signal = options?.signal;
+    if (!signal) return Response.json({ default_branch: "main" });
+    return await new Promise((resolve, reject) => {
+      signal.addEventListener("abort", () => { aborted = true; reject(signal.reason); }, {once: true});
+      queueMicrotask(() => client.abort());
+    });
+  });
+  const response = await risk(request(repoUrl, client.signal));
+  assert.equal(response.status, 499);
+  assert.equal(calls, 1);
+  assert.equal(aborted, true);
 });

@@ -11,7 +11,7 @@ export async function readSecurity(snapshot: Snapshot) {
   const tree = await snapshot.readTree();
   const files = tree.tree.filter((x: any) =>
     x.type === "blob" && typeof x.path === "string" && isScannableSourcePath(x.path));
-  const coverage = await scanFiles(files, snapshot.readFile);
+  const coverage = await scanFiles(files, snapshot.readFile, snapshot.signal);
   return { ...identity(snapshot), treeTruncated: tree.truncated === true, ...coverage };
 }
 
@@ -75,6 +75,7 @@ export async function readDependencies(snapshot: Snapshot) {
   const manifests: { file: string; count: number; preview: string }[] = [];
   const statuses: { file: string; status: ManifestStatus }[] = [];
   for (const file of names) {
+    snapshot.signal?.throwIfAborted();
     let status: ManifestStatus;
     try {
       const response = await snapshot.readFile(file);
@@ -96,6 +97,7 @@ export async function readDependencies(snapshot: Snapshot) {
     } catch {
       status = "unreadable";
     }
+    snapshot.signal?.throwIfAborted();
     statuses.push({ file, status });
   }
   const notFound = statuses.filter(x => x.status === "not_found").length;

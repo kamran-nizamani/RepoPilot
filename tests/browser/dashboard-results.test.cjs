@@ -275,3 +275,25 @@ test('manifest coverage warns about incomplete counts and exports only status me
     assert.doesNotMatch(raw, /PRIVATE_RESPONSE_BODY|detail/);
   } finally { await page.close(); }
 });
+
+test('refresh timing out clears old report and allows retry', async () => {
+  let timeout = false;
+  const page = await fixture(async kind => {
+    if (timeout && kind === 'security') return {
+      status: 504, json: {error: 'Risk scan timed out. No complete report was produced; try again.'}
+    };
+  });
+  try {
+    const button = page.getByRole('button', {name: 'Download risk report (JSON)'});
+    await scan(page).click();
+    await button.waitFor();
+    timeout = true;
+    await scan(page).click();
+    await page.getByText('Risk scan timed out. No complete report was produced; try again.').waitFor();
+    assert.equal(await button.count(), 0);
+    timeout = false;
+    await scan(page).click();
+    await button.waitFor();
+    assert.equal(await page.getByText(/Risk scan timed out/).count(), 0);
+  } finally { await page.close(); }
+});

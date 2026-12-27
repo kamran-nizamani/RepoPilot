@@ -1,14 +1,18 @@
 import { NextResponse } from "next/server";
 import { readSecurity } from "../risk-readers";
-import { InvalidRiskRepository, resolveRiskSnapshot } from "../risk-snapshot";
+import { resolveRiskSnapshot } from "../risk-snapshot";
+import { createRiskRequest } from "../risk-request";
 
 export async function POST(req: Request) {
+  const budget = createRiskRequest(req);
   try {
+    budget.signal.throwIfAborted();
     const { repoUrl = "" } = await req.json();
-    const snapshot = await resolveRiskSnapshot(repoUrl);
-    return NextResponse.json(await readSecurity(snapshot));
+    const snapshot = await resolveRiskSnapshot(repoUrl, fetch, budget.signal);
+    const result = await readSecurity(snapshot);
+    budget.signal.throwIfAborted();
+    return NextResponse.json(result);
   } catch (e) {
-    return NextResponse.json({ error: e instanceof Error ? e.message : "Security scan failed" },
-      { status: e instanceof InvalidRiskRepository ? 400 : 500 });
+    return budget.failure(e, "Security scan failed");
   }
 }
