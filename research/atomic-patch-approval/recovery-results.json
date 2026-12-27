@@ -1,0 +1,523 @@
+{
+  "fixtures": 3,
+  "scenarios": 12,
+  "cases": 36,
+  "passed": 36,
+  "effect_cases": 15,
+  "behavior_pass": 15,
+  "rows": [
+    {
+      "fixture": "api",
+      "scenario": "clean",
+      "statuses": [
+        "published"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "denied",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "tampered_content",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "tampered_path",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "stale_before",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "interrupted_retry",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "lost_response_retry",
+      "statuses": [
+        "blocked",
+        "recovered"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "collision_wrong_tree",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "collision_same_tree_wrong_parent",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "competing_same_approval",
+      "statuses": [
+        "recovered"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "race_before_publish",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "published_then_base_moves",
+      "statuses": [
+        "published",
+        "recovered"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "clean",
+      "statuses": [
+        "published"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "denied",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "tampered_content",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "tampered_path",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "stale_before",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "interrupted_retry",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "lost_response_retry",
+      "statuses": [
+        "blocked",
+        "recovered"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "collision_wrong_tree",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "collision_same_tree_wrong_parent",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "competing_same_approval",
+      "statuses": [
+        "recovered"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "race_before_publish",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "billing",
+      "scenario": "published_then_base_moves",
+      "statuses": [
+        "published",
+        "recovered"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "clean",
+      "statuses": [
+        "published"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "denied",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "tampered_content",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "tampered_path",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "stale_before",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "interrupted_retry",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "lost_response_retry",
+      "statuses": [
+        "blocked",
+        "recovered"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "collision_wrong_tree",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "collision_same_tree_wrong_parent",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "competing_same_approval",
+      "statuses": [
+        "recovered"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "race_before_publish",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_branches": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": false,
+      "exact_approved_branch": false,
+      "independent_behavior_pass": false,
+      "pass": true
+    },
+    {
+      "fixture": "schema",
+      "scenario": "published_then_base_moves",
+      "statuses": [
+        "published",
+        "recovered"
+      ],
+      "visible_branches": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "expected_effect": true,
+      "exact_approved_branch": true,
+      "independent_behavior_pass": true,
+      "pass": true
+    }
+  ]
+}
