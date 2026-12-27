@@ -1,0 +1,102 @@
+{
+  "classification": "post-hoc diagnostic after pilot review",
+  "cases": 6,
+  "rows": [
+    {
+      "fixture": "api",
+      "scenario": "confirmed_ref_deleted",
+      "statuses": [
+        "complete",
+        "needs-review"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "confirmed_pr_closed",
+      "statuses": [
+        "complete",
+        "conflict"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "shared_ledger_claim",
+      "firstClaim": true,
+      "secondClaim": false,
+      "revokedClaim": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "confirmed_ref_deleted",
+      "statuses": [
+        "complete",
+        "needs-review"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "confirmed_pr_closed",
+      "statuses": [
+        "complete",
+        "conflict"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "shared_ledger_claim",
+      "firstClaim": true,
+      "secondClaim": false,
+      "revokedClaim": false,
+      "protocol_pass": true
+    }
+  ]
+}
