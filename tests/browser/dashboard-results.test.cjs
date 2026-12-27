@@ -246,3 +246,32 @@ test('one dashboard scan makes one combined risk request', async () => {
     assert.deepEqual(requests, ['risk']);
   } finally { await page.close(); }
 });
+
+test('manifest coverage warns about incomplete counts and exports only status metadata', async () => {
+  const statuses = [
+    { file: 'package.json', status: 'invalid' },
+    { file: 'requirements.txt', status: 'unreadable', detail: 'PRIVATE_RESPONSE_BODY' },
+    { file: 'pyproject.toml', status: 'not_found' },
+    { file: 'go.mod', status: 'too_large' },
+    { file: 'Cargo.toml', status: 'not_found' },
+    { file: 'pom.xml', status: 'counted' },
+  ];
+  const coverage = { checked: 6, counted: 1, notFound: 2, incomplete: 3, statuses };
+  const page = await fixture(async (kind, url) => {
+    if (kind === 'dependencies') return { json: {
+      ...result(kind, url), totalDeclared: 0, manifests: [{ file: 'pom.xml', count: 0 }], coverage
+    } };
+  });
+  try {
+    await scan(page).click();
+    await file(page, 'first').waitFor();
+    assert.equal(await page.getByText('Incomplete manifest results: 3 of 6 checks could not be counted.').count(), 1);
+    assert.equal(await page.getByText('Invalid package.json', {exact: true}).count(), 1);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', {name: 'Download risk report (JSON)'}).click()]);
+    const raw = await readFile(await download.path(), 'utf8');
+    const report = JSON.parse(raw);
+    assert.equal(report.dependencies.coverage.incomplete, 3);
+    assert.equal(report.dependencies.coverage.statuses.length, 6);
+    assert.doesNotMatch(raw, /PRIVATE_RESPONSE_BODY|detail/);
+  } finally { await page.close(); }
+});
