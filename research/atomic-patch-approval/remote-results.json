@@ -1,0 +1,753 @@
+{
+  "protocol_sha256": "7834bdb200c5b39987493547da040c7057ecc8f02294cb4839bac4f45204e9e6",
+  "fixture_count": 2,
+  "scenario_count": 19,
+  "totals": {
+    "cases": 38,
+    "protocol_pass": 38,
+    "false_complete": 0,
+    "duplicate_PR": 0,
+    "stale_pr_count": 4,
+    "unknown_PR_intent_pending": 2
+  },
+  "rows": [
+    {
+      "fixture": "api",
+      "scenario": "clean",
+      "statuses": [
+        "complete",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "denied",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "strict_unsupported",
+      "statuses": [
+        "strict-unsupported"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "request_changed",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "base_stale",
+      "statuses": [
+        "needs-review"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "ref_lost_before",
+      "statuses": [
+        "ref-pending",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 2,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "ref_lost_after",
+      "statuses": [
+        "complete",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "ref_observation_unavailable",
+      "statuses": [
+        "observation-pending",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "foreign_ref",
+      "statuses": [
+        "conflict"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "main_moves_during_ref",
+      "statuses": [
+        "needs-review"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "branch_only",
+      "statuses": [
+        "branch-confirmed"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "pr_lost_after",
+      "statuses": [
+        "complete",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "pr_unknown_before",
+      "statuses": [
+        "pr-pending",
+        "pr-pending"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": true,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "pr_not_dispatched",
+      "statuses": [
+        "pr-pending",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 2,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "pr_list_unavailable",
+      "statuses": [
+        "observation-pending",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "foreign_pr",
+      "statuses": [
+        "conflict"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "head_moves_during_pr",
+      "statuses": [
+        "needs-review"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 0,
+      "pr_count": 1,
+      "exact_pr_count": 0,
+      "stale_pr_count": 1,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "base_moves_during_pr",
+      "statuses": [
+        "needs-review"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 0,
+      "stale_pr_count": 1,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "api",
+      "scenario": "revoke_after_branch",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "clean",
+      "statuses": [
+        "complete",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "denied",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "strict_unsupported",
+      "statuses": [
+        "strict-unsupported"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "request_changed",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "base_stale",
+      "statuses": [
+        "needs-review"
+      ],
+      "visible_ref": 0,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "ref_lost_before",
+      "statuses": [
+        "ref-pending",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 2,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "ref_lost_after",
+      "statuses": [
+        "complete",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "ref_observation_unavailable",
+      "statuses": [
+        "observation-pending",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "foreign_ref",
+      "statuses": [
+        "conflict"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 0,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "main_moves_during_ref",
+      "statuses": [
+        "needs-review"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "branch_only",
+      "statuses": [
+        "branch-confirmed"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "pr_lost_after",
+      "statuses": [
+        "complete",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "pr_unknown_before",
+      "statuses": [
+        "pr-pending",
+        "pr-pending"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": true,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "pr_not_dispatched",
+      "statuses": [
+        "pr-pending",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 2,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "pr_list_unavailable",
+      "statuses": [
+        "observation-pending",
+        "complete"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 1,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "foreign_pr",
+      "statuses": [
+        "conflict"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 0,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": true,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "head_moves_during_pr",
+      "statuses": [
+        "needs-review"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 0,
+      "pr_count": 1,
+      "exact_pr_count": 0,
+      "stale_pr_count": 1,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "base_moves_during_pr",
+      "statuses": [
+        "needs-review"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 1,
+      "exact_pr_count": 0,
+      "stale_pr_count": 1,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 1,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    },
+    {
+      "fixture": "release",
+      "scenario": "revoke_after_branch",
+      "statuses": [
+        "blocked"
+      ],
+      "visible_ref": 1,
+      "exact_ref": 1,
+      "pr_count": 0,
+      "exact_pr_count": 0,
+      "stale_pr_count": 0,
+      "ref_create_attempts": 1,
+      "pr_create_attempts": 0,
+      "main_preserved": true,
+      "foreign_preserved": null,
+      "false_complete": false,
+      "pending_intent": false,
+      "protocol_pass": true
+    }
+  ]
+}
