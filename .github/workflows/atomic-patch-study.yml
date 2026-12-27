@@ -1,0 +1,33 @@
+name: Atomic patch study
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/atomic-patch-approval/**'
+      - '.github/workflows/atomic-patch-study.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/atomic-patch-approval/**'
+      - '.github/workflows/atomic-patch-study.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts
+      - run: node research/atomic-patch-approval/study.mjs --verify
+      - run: node research/atomic-patch-approval/recovery-study.mjs --verify
+      - run: node research/atomic-patch-approval/scope-study.mjs --verify
+      - run: node research/atomic-patch-approval/remote-study.mjs --verify
+      - run: python3 research/atomic-patch-approval/evidence-audit.py --verify
+      - run: python3 research/atomic-patch-approval/independent-screening-audit.py

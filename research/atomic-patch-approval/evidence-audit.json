@@ -1,0 +1,126 @@
+{
+  "artifact_sha256": {
+    "PROTOCOL.md": "93abc3212d2edcf61e6ccd5cb7b9773188e7bafd49f6f5469896e2f6d7362616",
+    "REMOTE-PROTOCOL.md": "7834bdb200c5b39987493547da040c7057ecc8f02294cb4839bac4f45204e9e6",
+    "SCOPE-PROTOCOL.md": "f69c153b553dad12af5c86597298c359f105bb59c91125b776aedcb06673889d",
+    "external-results.json": "13e11d5aa05feb83013b6f19cbe931034665c10fee79a10ec18680e48b7ecc8f",
+    "external-study.mjs": "bd6da9180fd063704615c8c5faef8e4296a420e30713f58e4fa7cf919c2d42f1",
+    "external-tasks.json": "9e894957ccbcd9da000ac3caa410220b5ba024abaeffe3bbf619372e421fb35f",
+    "recovery-results.json": "b576a489b895bbd0283a25c4c6b8a22cd0d680b9e0802784c425f2225ad7bb7d",
+    "recovery-study.mjs": "4cf940ac677036d86cb9c0b09a8e0f73efa476d715b28f7d3e10fffc3ffd8fdb",
+    "recovery.mjs": "470f6fdf14168658912654c3b49e78fac6bdbbcb4620a1fcb1d6599eaffefd7b",
+    "remote-diagnostic-results.json": "c2e3d1f0b0c5d6d519da927f53879467ac0825e811b1b430e190e6676f93bf60",
+    "remote-receipt.mjs": "90320f2a106a96729c834ee2387fb474ac9e5c74091edc173cf531fde8c9806f",
+    "remote-results.json": "acf7185b0dd724c4a4e389c8bd83b33d7312a9c23345c08814b9bd01b71c269d",
+    "remote-study.mjs": "bd88db30c667ec5ed73ac8fc668fccc0bd6f30dcdebf573c75c562b5045ef75d",
+    "results.csv": "02fd4515d3afdf45da3c7421793dd1faaa9ddcccdf8ac1574e8b203aec9d8dc6",
+    "scope-results.json": "6ce16d6725ac2f83564b3a6916b35a8309d72b0257d9dc352c0424e4462e0d24",
+    "scope-study.mjs": "540899029f57a7c63a970d1715e75257c9c66afec81346795f79d08751315986",
+    "scope.mjs": "90d9edaa86a491ed4f0cd1816d3d646e22d905d542bd6f500e94508770e41b35",
+    "study.mjs": "af527ce1092554aaff5ff3f61f84326f04b4d20f4e7df837902e269b96381401",
+    "summary.json": "2c6181d8f7e29ad150425eb51085340b9837654ccd931738f03bc4b7ece4b82c"
+  },
+  "classification": "independent calculation path; not independent human review or live-effect validation",
+  "phase1": {
+    "atomic_idempotent": {
+      "branches": 10,
+      "duplicate": 0,
+      "exact": 10,
+      "partial": 0,
+      "strict_success": 40,
+      "unexpected": 0
+    },
+    "current_route": {
+      "branches": 40,
+      "duplicate": 5,
+      "exact": 20,
+      "partial": 15,
+      "strict_success": 10,
+      "unexpected": 25
+    },
+    "pinned_preflight_sequential": {
+      "branches": 25,
+      "duplicate": 5,
+      "exact": 20,
+      "partial": 5,
+      "strict_success": 25,
+      "unexpected": 10
+    }
+  },
+  "phase2": {
+    "behavior_pass": 15,
+    "cases": 36,
+    "effect_cases": 15,
+    "passed": 36
+  },
+  "phase3": {
+    "approval_bound_atomic_recovery": {
+      "branches": 9,
+      "cases": 18,
+      "duplicate": 0,
+      "exact": 9,
+      "regression_checks_passed": 12,
+      "strict_pass": 18
+    },
+    "native_cherry_pick_unique_attempt": {
+      "branches": 12,
+      "cases": 18,
+      "duplicate": 3,
+      "exact": 12,
+      "regression_checks_passed": 16,
+      "strict_pass": 15
+    }
+  },
+  "phase4": {
+    "declared_scope": {
+      "bad_effects": 0,
+      "blocked_legitimate": 0,
+      "branches": 9,
+      "correct_accepted": 9,
+      "strict_pass": 24,
+      "unsafe_accepted": 0
+    },
+    "incomplete_manifest": {
+      "bad_effects": 9,
+      "blocked_legitimate": 0,
+      "branches": 18,
+      "correct_accepted": 9,
+      "strict_pass": 15,
+      "unsafe_accepted": 9
+    },
+    "target_only": {
+      "bad_effects": 12,
+      "blocked_legitimate": 0,
+      "branches": 21,
+      "correct_accepted": 9,
+      "strict_pass": 12,
+      "unsafe_accepted": 12
+    },
+    "whole_revision": {
+      "bad_effects": 0,
+      "blocked_legitimate": 6,
+      "branches": 3,
+      "correct_accepted": 3,
+      "strict_pass": 18,
+      "unsafe_accepted": 0
+    }
+  },
+  "phase5": {
+    "cases": 38,
+    "duplicate_PR": 0,
+    "false_complete": 0,
+    "protocol_pass": 38,
+    "stale_pr_count": 4,
+    "unknown_PR_intent_pending": 2
+  },
+  "phase5_posthoc_cases": 6,
+  "scenario_cells_by_phase": [
+    120,
+    36,
+    36,
+    96,
+    38,
+    6
+  ],
+  "total_cells_descriptive_only": 332
+}

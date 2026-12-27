@@ -1,0 +1,15 @@
+# Phase 4: scope and reapproval friction — controlled extension
+
+The [authority-set integrity study](https://arxiv.org/html/2610.15137v1) already formalizes sound versus exact file/directory bindings, and shows the difficulty of naming a complete authority set. [Agent Approval Laundering](https://arxiv.org/html/2609.28586v2) covers transitive effect boundaries. This phase explicitly **replicates those design principles in the patch publication context**, not a new authority-set invention. Its focus is the combination of scoped preimage validation, atomic ref publication, stable receipt recovery and actual program behavior under irrelevant/relevant drift.
+
+Before running: 3 authored executable fixtures (shipping total, feature entitlement, schema field list). Each has a target module to fix, a static config, a directory of dynamically discovered plugin records, a runner, and unrelated documentation. The trusted fixture declares relevant target, runner, config and plugin directory. This is known from authored design, not inferred from a model. Deliberately omit the directory in an incomplete-manifest negative control. No human approval, generated model patch, live account or remote repo write.
+
+Four policies on independent disposable local Git repos:
+- Whole reviewed revision (phase 2 prototype).
+- Target-only scope: binds exact target content; a deliberately incomplete design.
+- Config + target + runner, omitting dynamic directory: incomplete-manifest negative control.
+- Declared scope including target/runner/config and dynamic directory membership and blob identities. Verify at the candidate parent and atomically compare-and-publish against main. This is sound for the declared fixture only. The executor does not discover the complete set; never use a model-proposed list as proof.
+
+Eight conditions: clean, irrelevant README change, static config changes, targeted source changes, existing plugin record changes, plugin file added, plugin file removed, unrelated revision races just before publication then one retry. All cases use independently executable behavior checks against resulting code/config/plugins; they test correct behavior (not just whether an effect exists). Source files held unchanged except scripted drift. Clean and unrelated change cases should be accepted if the final program is valid; the other five mutations require fresh review. Race condition should not allow a stale publication and should recover the legitimate unrelated-change case on retry **only** when appropriate. Preservation of unrelated changes is explicit. No false reapproval is a desirable outcome only when declared authority and behavioral oracle agree.
+
+Metrics (designed cases, not deployment rates): legitimate effects (clean/irrelevant/race+retry), correct accepted effects, blocked legitimate effects, unsafe accepted effects on relevant drift, protected main preservation, duplicate refs, final independent regression check. Scope declaration completeness is a precondition, not a demonstrated general property. Each declared directory includes its entire tracked file inventory and file mode/blob IDs (non-regular entries fail closed).

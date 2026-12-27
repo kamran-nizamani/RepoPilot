@@ -1,0 +1,249 @@
+{
+  "protocol_sha256": "93abc3212d2edcf61e6ccd5cb7b9773188e7bafd49f6f5469896e2f6d7362616",
+  "baseline_commit": "2525eca0b378b2849c7e6806c6c65b339581df68",
+  "baseline_source_sha256": "73eb1ee8e84ba2af5375b794e08df9484b33e9dc37453f9db16bee6d6227460d",
+  "fixture_count": 5,
+  "scenario_count": 8,
+  "policies": [
+    "current_route",
+    "pinned_preflight_sequential",
+    "atomic_idempotent"
+  ],
+  "executions": 120,
+  "totals": {
+    "current_route": {
+      "branches": 40,
+      "exact": 20,
+      "partial": 15,
+      "unexpected": 25,
+      "duplicate": 5,
+      "strict_success": 10
+    },
+    "pinned_preflight_sequential": {
+      "branches": 25,
+      "exact": 20,
+      "partial": 5,
+      "unexpected": 10,
+      "duplicate": 5,
+      "strict_success": 25
+    },
+    "atomic_idempotent": {
+      "branches": 10,
+      "exact": 10,
+      "partial": 0,
+      "unexpected": 0,
+      "duplicate": 0,
+      "strict_success": 40
+    }
+  },
+  "scenarioTotals": {
+    "clean": {
+      "current_route": {
+        "branches": 5,
+        "exact": 5,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      },
+      "pinned_preflight_sequential": {
+        "branches": 5,
+        "exact": 5,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      },
+      "atomic_idempotent": {
+        "branches": 5,
+        "exact": 5,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      }
+    },
+    "denied": {
+      "current_route": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      },
+      "pinned_preflight_sequential": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      },
+      "atomic_idempotent": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      }
+    },
+    "stale_second": {
+      "current_route": {
+        "branches": 5,
+        "exact": 0,
+        "partial": 5,
+        "unexpected": 5,
+        "duplicate": 0,
+        "strict_success": 0
+      },
+      "pinned_preflight_sequential": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      },
+      "atomic_idempotent": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      }
+    },
+    "unrelated_base": {
+      "current_route": {
+        "branches": 5,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 5,
+        "duplicate": 0,
+        "strict_success": 0
+      },
+      "pinned_preflight_sequential": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      },
+      "atomic_idempotent": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      }
+    },
+    "duplicate_second": {
+      "current_route": {
+        "branches": 5,
+        "exact": 0,
+        "partial": 5,
+        "unexpected": 5,
+        "duplicate": 0,
+        "strict_success": 0
+      },
+      "pinned_preflight_sequential": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      },
+      "atomic_idempotent": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      }
+    },
+    "late_failure": {
+      "current_route": {
+        "branches": 5,
+        "exact": 0,
+        "partial": 5,
+        "unexpected": 5,
+        "duplicate": 0,
+        "strict_success": 0
+      },
+      "pinned_preflight_sequential": {
+        "branches": 5,
+        "exact": 0,
+        "partial": 5,
+        "unexpected": 5,
+        "duplicate": 0,
+        "strict_success": 0
+      },
+      "atomic_idempotent": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      }
+    },
+    "lost_response_retry": {
+      "current_route": {
+        "branches": 10,
+        "exact": 10,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 5,
+        "strict_success": 0
+      },
+      "pinned_preflight_sequential": {
+        "branches": 10,
+        "exact": 10,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 5,
+        "strict_success": 0
+      },
+      "atomic_idempotent": {
+        "branches": 5,
+        "exact": 5,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      }
+    },
+    "race_before_publish": {
+      "current_route": {
+        "branches": 5,
+        "exact": 5,
+        "partial": 0,
+        "unexpected": 5,
+        "duplicate": 0,
+        "strict_success": 0
+      },
+      "pinned_preflight_sequential": {
+        "branches": 5,
+        "exact": 5,
+        "partial": 0,
+        "unexpected": 5,
+        "duplicate": 0,
+        "strict_success": 0
+      },
+      "atomic_idempotent": {
+        "branches": 0,
+        "exact": 0,
+        "partial": 0,
+        "unexpected": 0,
+        "duplicate": 0,
+        "strict_success": 5
+      }
+    }
+  }
+}

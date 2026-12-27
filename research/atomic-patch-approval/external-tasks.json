@@ -1,0 +1,39 @@
+{
+  "selection": "Three existing, user-owned, repository maintenance changes with multi-file modifications and newly added standard-library Python regression tests. Their fixes predate this research; AI-assisted prior contributions, not unbiased external human tasks. Source not redistributed.",
+  "tasks": [
+    {
+      "id": "sqlite-summary-redaction",
+      "repository": "kamran-nizamani/sql-schema-drift-gate",
+      "localFolder": "sql-drift",
+      "base": "63cff29f8515332476c71870d6375dfa43158e22",
+      "fix": "b72beb2690740535280713f1a755b0c534b36038",
+      "testFiles": ["test_schema_drift.py"],
+      "testArgs": ["-m","unittest","discover","-s",".","-p","test_schema_drift.py","-k","summary_redacts","-v"],
+      "license": "No LICENSE file observed at pinned revision; user-owned, no source redistribution"
+    },
+    {
+      "id": "pdf-table-label-identity",
+      "repository": "kamran-nizamani/pdf-table-regression-gate",
+      "localFolder": "pdf-table-gate",
+      "base": "81b9fe5e9b7f7022e82779258fe8b9104be4e498",
+      "fix": "c9fb208d1e298d758a52fb110e639db79968aef7",
+      "testFiles": ["test_table_gate.py"],
+      "testArgs": ["-m","unittest","discover","-s",".","-p","test_table_gate.py","-k","compatibility_glyphs","-v"],
+      "license": "No LICENSE file observed at pinned revision; user-owned, no source redistribution"
+    },
+    {
+      "id": "aether-ast-citation-identity",
+      "repository": "kamran-nizamani/aether-ai-engineer",
+      "localFolder": "aether-ai-engineer",
+      "base": "9064da83c5582923e1cf4f4bcae2896822e229cc",
+      "fix": "e31ccaf818be6f477ceb6ebf81dac9a84b286fe4",
+      "testFiles": ["tests/test_provenance.py"],
+      "testArgs": ["-m","unittest","discover","-s","tests","-p","test_provenance.py","-k","nonnull_symbol","-v"],
+      "license": "Apache-2.0 at pinned revision; no source redistribution"
+    }
+  ],
+  "methods": ["native_cherry_pick_unique_attempt","approval_bound_atomic_recovery"],
+  "conditions": ["clean","denied","prepublish_interrupt_retry","lost_ack_retry","stale_before","main_moves_before_publication"],
+  "oracle": "Run added regression tests from fix against base with only test files overlaid; require actual assertion failure, then pass fixed snapshot. Publish exact fix tree with approved base as parent. Check final regression on successful visible branch. Verify all main refs preserved (except scripted external mutation).",
+  "expected": "Clean and retry conditions require exactly one correct ref and successful regression; denied/stale/race require zero new refs. Native cherry-pick stages detached, then verifies main and publishes a unique per-attempt ref with same local transaction; isolates idempotency, not novelty of Git primitive."
+}

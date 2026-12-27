@@ -1,0 +1,578 @@
+{
+  "manifest_sha256": "9e894957ccbcd9da000ac3caa410220b5ba024abaeffe3bbf619372e421fb35f",
+  "tasks": [
+    {
+      "task": "sqlite-summary-redaction",
+      "changedFiles": [
+        "README.md",
+        "schema_drift.py",
+        "test_schema_drift.py"
+      ],
+      "base": "63cff29f8515332476c71870d6375dfa43158e22",
+      "fix": "b72beb2690740535280713f1a755b0c534b36038",
+      "base_tree": "7082042d6b86d65ce0b31362721309c07f7bb4b1",
+      "fix_tree": "27e08579c244e3d727c0b669ddc94dda9f72a414",
+      "baseline": {
+        "tests": 2,
+        "exit": 1,
+        "assertionFailures": 3,
+        "errors": 0
+      },
+      "fixed": {
+        "tests": 2,
+        "exit": 0,
+        "assertionFailures": 0,
+        "errors": 0
+      }
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "changedFiles": [
+        "README.md",
+        "table_gate.py",
+        "test_ruled_cli.py",
+        "test_table_gate.py"
+      ],
+      "base": "81b9fe5e9b7f7022e82779258fe8b9104be4e498",
+      "fix": "c9fb208d1e298d758a52fb110e639db79968aef7",
+      "base_tree": "4ce65f0ca69c86d33c22d314b16f4428f5cd4cdb",
+      "fix_tree": "97e861d514df6ddc25870b070128e25fe67d6c16",
+      "baseline": {
+        "tests": 1,
+        "exit": 1,
+        "assertionFailures": 4,
+        "errors": 0
+      },
+      "fixed": {
+        "tests": 1,
+        "exit": 0,
+        "assertionFailures": 0,
+        "errors": 0
+      }
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "changedFiles": [
+        "README.md",
+        "aether/provenance.py",
+        "tests/test_provenance.py"
+      ],
+      "base": "9064da83c5582923e1cf4f4bcae2896822e229cc",
+      "fix": "e31ccaf818be6f477ceb6ebf81dac9a84b286fe4",
+      "base_tree": "f8b2e38be82a8add8e4bc07abe5a3f1ece1cf48a",
+      "fix_tree": "320734c007976807573bf2647c3e8a4b5d42ec84",
+      "baseline": {
+        "tests": 1,
+        "exit": 1,
+        "assertionFailures": 4,
+        "errors": 0
+      },
+      "fixed": {
+        "tests": 1,
+        "exit": 0,
+        "assertionFailures": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "clean",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 2,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "clean",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 2,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "denied",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "denied",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "prepublish_interrupt_retry",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 2,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "prepublish_interrupt_retry",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 2,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "lost_ack_retry",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "branches": 2,
+      "exact": 2,
+      "main_preserved": true,
+      "regression_checks_passed": 4,
+      "strict_pass": false
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "lost_ack_retry",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked",
+        "recovered"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 2,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "stale_before",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "stale_before",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "main_moves_before_publication",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "sqlite-summary-redaction",
+      "condition": "main_moves_before_publication",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "clean",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "clean",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "denied",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "denied",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "prepublish_interrupt_retry",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "prepublish_interrupt_retry",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "lost_ack_retry",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "branches": 2,
+      "exact": 2,
+      "main_preserved": true,
+      "regression_checks_passed": 2,
+      "strict_pass": false
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "lost_ack_retry",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked",
+        "recovered"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "stale_before",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "stale_before",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "main_moves_before_publication",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "pdf-table-label-identity",
+      "condition": "main_moves_before_publication",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "clean",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "clean",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "denied",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "denied",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "prepublish_interrupt_retry",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "prepublish_interrupt_retry",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "lost_ack_retry",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked",
+        "published"
+      ],
+      "branches": 2,
+      "exact": 2,
+      "main_preserved": true,
+      "regression_checks_passed": 2,
+      "strict_pass": false
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "lost_ack_retry",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked",
+        "recovered"
+      ],
+      "branches": 1,
+      "exact": 1,
+      "main_preserved": true,
+      "regression_checks_passed": 1,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "stale_before",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "stale_before",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "main_moves_before_publication",
+      "method": "native_cherry_pick_unique_attempt",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    },
+    {
+      "task": "aether-ast-citation-identity",
+      "condition": "main_moves_before_publication",
+      "method": "approval_bound_atomic_recovery",
+      "statuses": [
+        "blocked"
+      ],
+      "branches": 0,
+      "exact": 0,
+      "main_preserved": true,
+      "regression_checks_passed": 0,
+      "strict_pass": true
+    }
+  ],
+  "totals": {
+    "native_cherry_pick_unique_attempt": {
+      "cases": 18,
+      "strict_pass": 15,
+      "branches": 12,
+      "exact": 12,
+      "duplicate": 3,
+      "regression_checks_passed": 16
+    },
+    "approval_bound_atomic_recovery": {
+      "cases": 18,
+      "strict_pass": 18,
+      "branches": 9,
+      "exact": 9,
+      "duplicate": 0,
+      "regression_checks_passed": 12
+    }
+  }
+}
