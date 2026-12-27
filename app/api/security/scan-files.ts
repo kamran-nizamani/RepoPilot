@@ -54,6 +54,7 @@ async function readPrefix(response: Response) {
 export async function scanFiles(
   candidates: Candidate[],
   readFile: (path: string) => Promise<Response>,
+  signal?: AbortSignal,
 ) {
   const selected = candidates.slice(0, MAX_FILES);
   let scanned = 0;
@@ -102,12 +103,13 @@ export async function scanFiles(
   // body is consumed or cancelled. A failed read does not stop other workers.
   let next = 0;
   async function worker() {
-    while (next < selected.length) {
+    while (!signal?.aborted && next < selected.length) {
       const candidate = selected[next++];
       await scanOne(candidate);
     }
   }
   await Promise.all(Array.from({ length: Math.min(MAX_CONCURRENT_SOURCE_READS, selected.length) }, worker));
-  return { eligible: candidates.length, attempted: selected.length, scanned,
-    failed: selected.length - scanned, truncatedFiles, findingsCapped, findings };
+  signal?.throwIfAborted();
+  return { eligible: candidates.length, attempted: next, scanned,
+    failed: next - scanned, truncatedFiles, findingsCapped, findings };
 }
