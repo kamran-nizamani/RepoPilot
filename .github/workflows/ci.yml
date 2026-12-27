@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, fix/runtime-diagnostics]
   pull_request:
-    branches: [main, fix/route-path-filters]
+    branches: [main, fix/route-path-filters, fix/issue-results-repository-scope]
 
 permissions:
   contents: read

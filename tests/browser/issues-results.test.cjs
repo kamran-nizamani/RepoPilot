@@ -66,3 +66,36 @@ test('mismatched response is rejected, and a matching empty response is identifi
     assert.equal(await page.getByText('Open issues returned',{exact:true}).count(),1);
   }finally{await page.close();}
 });
+test('search and label filter only returned issues, distinguish no matches, and reset on refresh or repo change',async()=>{
+  let requests=0;
+  const page=await fixture(async url=>{
+    requests++;
+    return {json:{repository:url.split('/').slice(-2).join('/'),issues:[
+      {number:1,title:'Crash on launch',labels:['bug','help wanted']},
+      {number:10,title:'Crash when saving',labels:['bug']},
+      {number:2,title:'Improve docs',labels:['documentation']}
+    ]}};
+  });
+  const search=()=>page.getByRole('searchbox',{name:'Search returned issues'});
+  const label=()=>page.getByRole('combobox',{name:'Filter by label'});
+  const showing=text=>page.getByRole('status').filter({hasText:text}).waitFor({timeout:3000});
+  try{
+    await load(page).click();await showing('Showing 3 of 3 returned issues');
+    await search().fill('  CRASH ');await showing('Showing 2 of 3 returned issues');
+    await label().selectOption('help wanted');await showing('Showing 1 of 3 returned issues');
+    assert.equal(await page.getByRole('link',{name:/Crash when saving/}).count(),0);
+    await search().fill('#10');await showing('Showing 0 of 3 returned issues');
+    await page.getByText('No returned issues match these filters.',{exact:true}).waitFor();
+    assert.equal(await page.getByText('No open issues returned for fixture/first.',{exact:true}).count(),0);
+    assert.equal(requests,1);
+    await page.getByRole('button',{name:'Clear filters'}).click();await showing('Showing 3 of 3 returned issues');
+    await search().fill('#1');await showing('Showing 1 of 3 returned issues');
+    assert.equal(await page.getByRole('link',{name:/Crash when saving/}).count(),0);
+    await load(page).click();await showing('Showing 3 of 3 returned issues');
+    assert.equal(await search().inputValue(),'');assert.equal(await label().inputValue(),'');
+    await label().selectOption('documentation');await showing('Showing 1 of 3 returned issues');
+    await input(page).fill(second);assert.equal(await search().count(),0);
+    await load(page).click();await showing('Showing 3 of 3 returned issues');
+    assert.equal(await label().inputValue(),'');assert.equal(requests,3);
+  }finally{await page.close();}
+});

@@ -1,22 +1,26 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
-import {issueResults,parseIssueRepository,type IssueResults} from "./issue-results";
+import {issueResults,parseIssueRepository,issueLabels,filterIssues,type IssueResults} from "./issue-results";
 
 export default function Issues() {
   const [url,setUrl]=useState("https://github.com/kamran-nizamani/RepoPilot");
   const [results,setResults]=useState<IssueResults|null>(null);
   const [loading,setLoading]=useState(false),[error,setError]=useState("");
+  const [query,setQuery]=useState(""),[label,setLabel]=useState("");
+  const visible=results?filterIssues(results.issues,query,label):[];
+  const labels=results?issueLabels(results.issues):[];
+  function resetFilters(){setQuery("");setLabel("");}
   const active=useRef<AbortController|null>(null);
   useEffect(()=>()=>active.current?.abort(),[]);
   function changeUrl(value:string) {
     active.current?.abort();
     active.current=null;
-    setUrl(value);setResults(null);setError("");setLoading(false);
+    setUrl(value);setResults(null);setError("");setLoading(false);resetFilters();
   }
   async function load() {
     if(active.current||!url.trim())return;
-    setResults(null);setError("");
+    setResults(null);setError("");resetFilters();
     let repository:ReturnType<typeof parseIssueRepository>;
     try { repository=parseIssueRepository(url); }
     catch(e){setError(e instanceof Error?e.message:"Invalid repository URL.");return;}
@@ -48,10 +52,24 @@ export default function Issues() {
           <p className="muted">Repository: {results.repository}</p>
           <div className="rowline"><span>Open issues returned</span><b>{results.issues.length}</b></div>
           <p className="muted">Recent returned issues only, not the entire repository issue count.</p>
-          {results.issues.length?results.issues.map(i=>
+          {results.issues.length>0&&<>
+            <div className="issue-filters">
+              <label>Search returned issues
+                <input className="agentinput" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Title, label or #number"/>
+              </label>
+              <label>Filter by label
+                <select className="agentinput" value={label} onChange={e=>setLabel(e.target.value)}>
+                  <option value="">All labels</option>{labels.map(value=><option key={value} value={value}>{value}</option>)}
+                </select>
+              </label>
+              <button className="btn ghost" onClick={resetFilters} disabled={!query&&!label}>Clear filters</button>
+            </div>
+            <p className="muted" role="status">Showing {visible.length} of {results.issues.length} returned issues</p>
+          </>}
+          {visible.length?visible.map(i=>
             <a className="rowline issue" href={i.url} target="_blank" rel="noreferrer" key={i.number}>
               <span>{`#${i.number} · ${i.title}${i.labels.length?" · "+i.labels.join(", "):""}`}</span><b>↗</b>
-            </a>):<p className="muted">No open issues returned for {results.repository}.</p>}
+            </a>):<p className="muted">{results.issues.length?"No returned issues match these filters.":`No open issues returned for ${results.repository}.`}</p>}
         </>:<p className="muted">No current issue results. Load a repository to begin.</p>}
       </div>
       <div className="two"><div className="panel"><h3>Agent workspace</h3>

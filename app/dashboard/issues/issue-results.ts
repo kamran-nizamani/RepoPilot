@@ -31,3 +31,19 @@ export function issueResults(data: unknown, repository: string): IssueResults {
   });
   return { repository, issues };
 }
+
+export function issueLabels(issues: readonly Issue[]): string[] {
+  return [...new Set(issues.flatMap(issue => issue.labels).filter(label => label.trim()))]
+    .sort((a, b) => a.localeCompare(b));
+}
+
+export function filterIssues(issues: readonly Issue[], query: string, label: string): Issue[] {
+  const text = query.trim().toLowerCase();
+  return issues.filter(issue => {
+    if (label && !issue.labels.includes(label)) return false;
+    if (!text) return true;
+    if (/^#?\d+$/.test(text)) return String(issue.number) === text.replace(/^#/, "");
+    return issue.title.toLowerCase().includes(text) ||
+      issue.labels.some(value => value.toLowerCase().includes(text));
+  });
+}
