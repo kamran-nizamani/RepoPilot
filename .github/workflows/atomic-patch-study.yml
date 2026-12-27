@@ -30,3 +30,4 @@ jobs:
       - run: node research/atomic-patch-approval/scope-study.mjs --verify
       - run: node research/atomic-patch-approval/remote-study.mjs --verify
       - run: python3 research/atomic-patch-approval/evidence-audit.py --verify
+      - run: python3 research/atomic-patch-approval/independent-screening-audit.py
