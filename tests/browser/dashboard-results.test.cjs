@@ -108,3 +108,32 @@ test('failed same-repository refresh removes old results and leaves independent 
     assert.equal(await page.getByText('fixture dependency failure', { exact: true }).count(), 0);
   } finally { await page.close(); }
 });
+test('all returned risk findings are reachable, filterable, and reset on refresh', async () => {
+  const findings = Array.from({ length: 12 }, (_, i) => ({
+    severity: i < 2 ? 'high' : 'medium', path: `fixture-${i}.js`, line: 1, id: 'fixture'
+  }));
+  const page = await fixture(async (kind, url) => {
+    if (kind === 'security') return { json: { ...result(kind, url), findings,
+      eligible: 15, attempted: 12, scanned: 12, findingsCapped: true } };
+  });
+  try {
+    await scan(page).click();
+    await page.getByText('high · fixture-0.js:1', { exact: true }).waitFor();
+    assert.equal(await page.getByText('Showing 8 of 12 matching findings (12 returned).').count(), 1);
+    assert.equal(await page.getByText('medium · fixture-11.js:1', { exact: true }).count(), 0);
+    await page.getByRole('button', { name: 'Show all 12 matching findings' }).click();
+    await page.getByText('medium · fixture-11.js:1', { exact: true }).waitFor();
+    await page.getByLabel('Filter by severity').selectOption('high');
+    await page.getByText('Showing 2 of 2 matching findings (12 returned).').waitFor();
+    assert.equal(await page.getByText('medium · fixture-11.js:1', { exact: true }).count(), 0);
+    assert.equal(await page.getByText('high · fixture-0.js:1', { exact: true }).count(), 1);
+    await page.getByLabel('Filter by severity').selectOption('low');
+    await page.getByText('No returned findings match this filter.').waitFor();
+    assert.match(await page.getByText(/Partial results:/).innerText(), /findings limit reached/);
+    await scan(page).click();
+    await page.getByText('Showing 8 of 12 matching findings (12 returned).').waitFor();
+    assert.equal(await page.getByLabel('Filter by severity').inputValue(), 'all');
+    await input(page).fill(second);
+    assert.equal(await page.getByLabel('Filter by severity').count(), 0);
+  } finally { await page.close(); }
+});
