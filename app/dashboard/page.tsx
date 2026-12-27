@@ -27,10 +27,10 @@
   const request=new AbortController();scanRequest.current=request;
   setSecurity(null);setDeps(null);setScanBusy(true);setScanError("");
   try{
-   const [s,p]=await Promise.all([repoRequest("/api/security",request.signal),repoRequest("/api/dependencies",request.signal)]);
-   const sd=await s.json(),pd=await p.json();
-   if(!s.ok)throw Error(sd.error);if(!p.ok)throw Error(pd.error);
-   if(scanRequest.current===request){setSecurity(sd);setDeps(pd)}
+   const r=await repoRequest("/api/risk",request.signal);const x=await r.json();
+   if(!r.ok)throw Error(x.error);
+   if(!x.security||!x.dependencies)throw Error("Incomplete risk scan response");
+   if(scanRequest.current===request){setSecurity(x.security);setDeps(x.dependencies)}
   }catch(e){if(scanRequest.current===request&&!request.signal.aborted)setScanError(e instanceof Error?e.message:"Scan failed")}
   finally{if(scanRequest.current===request){scanRequest.current=null;setScanBusy(false)}}
  }

@@ -28,9 +28,21 @@ async function fixture(handler) {
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) return route.abort();
-    const kind = url.pathname.match(/^\/api\/(analyze|security|dependencies)$/)?.[1];
+    const kind = url.pathname.match(/^\/api\/(analyze|risk|security|dependencies)$/)?.[1];
     if (!kind) return route.continue();
     const repoUrl = route.request().postDataJSON().repoUrl;
+    if (kind === 'risk') {
+      const [security, dependencies] = await Promise.all([
+        handler('security', repoUrl), handler('dependencies', repoUrl),
+      ]);
+      const failure = [security, dependencies].find(x => x?.status >= 400);
+      return route.fulfill(failure ? { status: failure.status, json: failure.json } : {
+        status: 200, json: {
+          security: security?.json || result('security', repoUrl),
+          dependencies: dependencies?.json || result('dependencies', repoUrl),
+        }
+      }).catch(() => {});
+    }
     const response = await handler(kind, repoUrl);
     await route.fulfill({ status: response?.status || 200, json: response?.json || result(kind, repoUrl) }).catch(() => {});
   });
@@ -217,5 +229,20 @@ test('risk scan identifies mismatched revisions and updates after a matching ref
     const refreshed = JSON.parse(await readFile(await next.path(), 'utf8'));
     assert.equal(refreshed.snapshotStatus, 'same_revision');
     assert.equal(refreshed.dependencies.commitSha, firstSha);
+    assert.match(refreshed.limitations.join(' '), /same immutable commit/);
+  } finally { await page.close(); }
+});
+
+test('one dashboard scan makes one combined risk request', async () => {
+  const requests = [];
+  const page = await fixture(async () => {});
+  page.on('request', req => {
+    const kind = new URL(req.url()).pathname.match(/^\/api\/(risk|security|dependencies)$/)?.[1];
+    if (kind) requests.push(kind);
+  });
+  try {
+    await scan(page).click();
+    await file(page, 'first').waitFor();
+    assert.deepEqual(requests, ['risk']);
   } finally { await page.close(); }
 });

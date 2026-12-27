@@ -77,7 +77,9 @@ export function buildRiskReport(security: SecurityResult, dependencies: Dependen
     limitations: [
       "Lightweight static signals only; not a full security audit. No findings does not mean secure.",
       "Dependency counts are heuristics from selected manifests, not an installed inventory or advisory audit.",
-      "Each scan resolves its own revision. Compare the commit identities and snapshot status; scans are not guaranteed to be pinned to the same commit.",
+      riskSnapshotStatus(security, dependencies) === "same_revision"
+        ? "Security and dependency results identify the same immutable commit."
+        : "Compare commit identities and snapshot status; separate scans are not guaranteed to be pinned to the same commit.",
     ],
   };
 }
