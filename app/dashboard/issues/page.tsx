@@ -1,6 +1,61 @@
 "use client";
-import{useState}from"react";import Link from"next/link";
-type Issue={number:number;title:string;labels:string[];url:string};
-export default function Issues(){const[url,setUrl]=useState("https://github.com/kamran-nizamani/RepoPilot"),[issues,setIssues]=useState<Issue[]>([]),[loading,setLoading]=useState(false),[error,setError]=useState("");
-async function load(){setLoading(true);setError("");try{const r=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({repoUrl:url})});const d=await r.json();if(!r.ok)throw Error(d.error);setIssues(d.issues||[])}catch(e){setError(e instanceof Error?e.message:"Could not load issues")}finally{setLoading(false)}}
-return <div className="shell"><nav className="nav"><Link href="/dashboard" className="brand"><span className="logo">R</span>RepoPilot</Link><span className="pill">Issue intelligence</span></nav><main className="workspace"><div className="content"><div className="eyebrow">ISSUE WORKFLOW</div><h1>Find → understand → fix.</h1><p className="muted">Load open GitHub issues, then send a selected problem into the approval-gated agent.</p><div className="toolbar"><input value={url} onChange={e=>setUrl(e.target.value)} onKeyDown={e=>e.key==="Enter"&&load()}/><button className="btn" onClick={load} disabled={loading}>{loading?"Loading…":"Load issues →"}</button></div>{error&&<div className="panel error">{error}</div>}<div className="panel"><div className="rowline"><span>Open issues found</span><b>{issues.length}</b></div>{issues.length?issues.map(i=><a className="rowline issue" href={i.url} target="_blank" rel="noreferrer" key={i.number}><span>{"#"+i.number+" · "+i.title+(i.labels.length?" · "+i.labels.join(", "):"")}</span><b>↗</b></a>):<p className="muted">No issues loaded yet.</p>}</div><div className="two"><div className="panel"><h3>Agent handoff</h3><p className="muted">Use the AI Agent for evidence retrieval, diagnosis and an exact patch proposal. GitHub writes remain approval-gated.</p><Link className="btn" href="/dashboard/agent">Open AI Agent →</Link></div><div className="panel"><h3>Safety</h3><div className="rowline"><span>Issue read</span><b className="good">ON</b></div><div className="rowline"><span>Repository write</span><b className="warn">APPROVAL</b></div></div></div></div></main></div>}
+import {useEffect,useRef,useState} from "react";
+import Link from "next/link";
+import {issueResults,parseIssueRepository,type IssueResults} from "./issue-results";
+
+export default function Issues() {
+  const [url,setUrl]=useState("https://github.com/kamran-nizamani/RepoPilot");
+  const [results,setResults]=useState<IssueResults|null>(null);
+  const [loading,setLoading]=useState(false),[error,setError]=useState("");
+  const active=useRef<AbortController|null>(null);
+  useEffect(()=>()=>active.current?.abort(),[]);
+  function changeUrl(value:string) {
+    active.current?.abort();
+    active.current=null;
+    setUrl(value);setResults(null);setError("");setLoading(false);
+  }
+  async function load() {
+    if(active.current||!url.trim())return;
+    setResults(null);setError("");
+    let repository:ReturnType<typeof parseIssueRepository>;
+    try { repository=parseIssueRepository(url); }
+    catch(e){setError(e instanceof Error?e.message:"Invalid repository URL.");return;}
+    const request=new AbortController();
+    active.current=request;setLoading(true);
+    try {
+      const r=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({repoUrl:repository.url}),signal:request.signal});
+      const d=await r.json();
+      if(!r.ok)throw Error(typeof d?.error==="string"?d.error:"Could not load issues");
+      const verified=issueResults(d,repository.repository);
+      if(active.current===request)setResults(verified);
+    } catch(e) {
+      if(active.current===request&&!request.signal.aborted)setError(e instanceof Error?e.message:"Could not load issues");
+    } finally {
+      if(active.current===request){active.current=null;setLoading(false);}
+    }
+  }
+  return <div className="shell">
+    <nav className="nav"><Link href="/dashboard" className="brand"><span className="logo">R</span>RepoPilot</Link><span className="pill">Issue intelligence</span></nav>
+    <main className="workspace"><div className="content">
+      <div className="eyebrow">ISSUE WORKFLOW</div><h1>Find → understand → fix.</h1>
+      <p className="muted">Load a repository's recent open issues, then investigate a problem in the approval-gated agent.</p>
+      <div className="toolbar"><input aria-label="GitHub repository URL" value={url} onChange={e=>changeUrl(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")load();}}/>
+        <button className="btn" onClick={load} disabled={loading||!url.trim()}>{loading?"Loading…":"Load issues →"}</button></div>
+      {error&&<div className="panel error" role="alert">{error}</div>}
+      <div className="panel" aria-live="polite">
+        {loading?<p className="muted">Loading issues…</p>:results?<>
+          <p className="muted">Repository: {results.repository}</p>
+          <div className="rowline"><span>Open issues returned</span><b>{results.issues.length}</b></div>
+          <p className="muted">Recent returned issues only, not the entire repository issue count.</p>
+          {results.issues.length?results.issues.map(i=>
+            <a className="rowline issue" href={i.url} target="_blank" rel="noreferrer" key={i.number}>
+              <span>{`#${i.number} · ${i.title}${i.labels.length?" · "+i.labels.join(", "):""}`}</span><b>↗</b>
+            </a>):<p className="muted">No open issues returned for {results.repository}.</p>}
+        </>:<p className="muted">No current issue results. Load a repository to begin.</p>}
+      </div>
+      <div className="two"><div className="panel"><h3>Agent workspace</h3>
+        <p className="muted">Use the AI Agent for evidence retrieval, diagnosis and an exact patch proposal. Enter the repository and problem there. GitHub writes remain approval-gated.</p><Link className="btn" href="/dashboard/agent">Open AI Agent →</Link></div>
+        <div className="panel"><h3>Safety</h3><div className="rowline"><span>Issue read</span><b className="good">ON</b></div><div className="rowline"><span>Repository write</span><b className="warn">APPROVAL</b></div></div></div>
+    </div></main></div>;
+}
