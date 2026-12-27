@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
+import { requireOperator } from "../operator-access/guard";
 
 type PatchFile = { path?: unknown; oldText?: unknown; content?: unknown };
 
 export async function POST(req: Request) {
+  const denied = requireOperator(req, process.env.REPOPILOT_OPERATOR_TOKEN);
+  if (denied) return denied;
   try {
     const {
       repo,

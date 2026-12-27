@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireOperator } from "../operator-access/guard";
 
 const MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite"] as const;
 const MAX_RETRIES = 2;
@@ -34,6 +35,8 @@ function extractJson(text:string){
 }
 
 export async function POST(req:Request){
+  const denied = requireOperator(req, process.env.REPOPILOT_OPERATOR_TOKEN);
+  if (denied) return denied;
   try{
     const body=await req.json();
     const question=String(body?.prompt||"").trim();
