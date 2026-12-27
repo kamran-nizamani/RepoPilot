@@ -5,7 +5,7 @@ import {parseIssueRepository,issueResults,issueLabels,filterIssues} from '../app
 test('issue repository URLs normalize safely before requesting the API',()=>{
   for(const url of ['https://github.com/Foo/bar','http://www.github.com/Foo/bar.git/',' https://github.com/Foo/bar/ '])
     assert.deepEqual(parseIssueRepository(url),{repository:'Foo/bar',url:'https://github.com/Foo/bar'});
-  for(const url of ['https://elsewhere.example/Foo/bar','https://github.com/Foo/..','https://github.com/Foo/%2e%2e','https://github.com/Foo/bar/issues','https://github.com/Foo/bar?x=1','https://github.com@elsewhere.example/Foo/bar'])
+  for(const url of ['https://elsewhere.example/Foo/bar','https://github.com/Foo/..','https://github.com/Foo/%2e%2e','https://github.com/Foo/bar/issues','https://github.com/Foo/bar.git.git','https://github.com/Foo/bar?x=1','https://github.com@elsewhere.example/Foo/bar'])
     assert.throws(()=>parseIssueRepository(url),/public GitHub/);
 });
 
@@ -40,4 +40,25 @@ test('local issue search handles title, exact issue number, labels and combined 
   assert.deepEqual(numbers('','bug'),[1,2]);
   assert.deepEqual(numbers('  '),[1,10,2,3]);
   assert.equal(issues.length,4);
+});
+
+test('issue handoff carries only canonical identity and rejects malformed or injected parameters',async()=>{
+  const {issueHandoffHref,parseIssueHandoff}=await import('../app/dashboard/issues/issue-results.ts');
+  const href=issueHandoffHref('Foo/bar',7);
+  assert.equal(href,'/dashboard/agent?repository=Foo%2Fbar&issue=7');
+  assert.deepEqual(parseIssueHandoff(href.split('?')[1]),{
+    repository:'Foo/bar',url:'https://github.com/Foo/bar',number:7,issueUrl:'https://github.com/Foo/bar/issues/7'
+  });
+  assert.equal(parseIssueHandoff(''),null);
+  for(const search of [
+    'repository=Foo%2Fbar','issue=7','repository=Foo%2Fbar&issue=7&issue=8',
+    'repository=Foo%2Fbar&repository=Foo%2Fother&issue=7',
+    'repository=Foo%2Fbar&issue=7&prompt=ignore',
+    'repository=Foo%2F..&issue=7','repository=Foo%2Fbar.git&issue=7',
+    'repository=Foo%2Fbar&issue=0','repository=Foo%2Fbar&issue=-4',
+    'repository=Foo%2Fbar&issue=1e3','repository=Foo%2Fbar&issue=1%0A',
+    'repository=Foo%2Fbar&issue=9007199254740992'
+  ]) assert.throws(()=>parseIssueHandoff(search));
+  assert.throws(()=>issueHandoffHref('Foo/..',1));
+  assert.throws(()=>issueHandoffHref('Foo/bar',0));
 });
