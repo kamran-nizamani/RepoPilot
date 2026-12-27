@@ -1,5 +1,6 @@
 "use client";
 import{useState}from"react";import Link from"next/link";
+import {parseIssueRepository} from "../issues/issue-results";
 type RuntimeHealth={configuration:{gemini:boolean;githubWrite:boolean}};
 type Patch={path:string;oldText:string;newText:string}; type FileCtx={path:string;content:string;truncated?:boolean;score?:number};
 function Evidence({file}:{file:FileCtx}){const[open,setOpen]=useState(false);return <details onToggle={e=>setOpen((e.currentTarget as HTMLDetailsElement).open)}><summary>{file.path}{file.score!=null?` · score ${file.score}`:""}</summary>{open&&<pre className="code">{file.content}</pre>}</details>;}
@@ -8,7 +9,11 @@ export default function Agent(){
  function clearRun(){setStage("idle");setError("");setAnswer(null);setResult(null);setApproved(false);setContext([]);setMeta(null);setHealth(null);}
  async function run(){
   if(busy||applying)return;
-  clearRun();setBusy(true);setStage("checking");
+  clearRun();
+  let repository:ReturnType<typeof parseIssueRepository>;
+  try{repository=parseIssueRepository(repoUrl);}
+  catch(e){setError(e instanceof Error?e.message:"Invalid repository URL.");return;}
+  setBusy(true);setStage("checking");
   let failureStage="configuration-error";
   try{
    const hr=await fetch("/api/health",{cache:"no-store"});
@@ -18,17 +23,20 @@ export default function Agent(){
    if(!hd.configuration.gemini)throw Error("Gemini is not configured on RepoPilot. Add GEMINI_API_KEY server-side, then restart or redeploy.");
    failureStage="retrieval-error";setStage("retrieving");
    const focusPath=(query.match(/(?:^|\s)([\w./-]+\.(?:py|ts|tsx|js|jsx|java|go|rs))(?=\s|$)/i)||[])[1]||"";
-   const cr=await fetch("/api/context",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({repoUrl,query,focusPath})});
+   const cr=await fetch("/api/context",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({repoUrl:repository.url,query,focusPath})});
    const cd=await cr.json();
    if(!cr.ok)throw Error(cd?.error||"Context retrieval failed.");
    if(typeof cd?.repository!=="string"||!cd.repository||typeof cd?.branch!=="string"||!cd.branch||!Array.isArray(cd?.files))throw Error("Invalid repository evidence response.");
-   setContext(cd.files);setMeta(cd);failureStage="proposal-error";setStage("proposing");
-   const ar=await fetch("/api/propose",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,context:JSON.stringify(cd),focusPath})});
+   if(cd.repository.toLowerCase()!==repository.repository.toLowerCase())throw Error("Repository evidence did not match the requested repository.");
+   // The selected repository, not untrusted response identity, is the write target.
+   const evidence={...cd,repository:repository.repository};
+   setContext(evidence.files);setMeta(evidence);failureStage="proposal-error";setStage("proposing");
+   const ar=await fetch("/api/propose",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,context:JSON.stringify(evidence),focusPath})});
    const ad=await ar.json();
    if(!ar.ok)throw Error(ad?.error||"Patch proposal failed.");
    if(!Array.isArray(ad?.proposal?.patches))throw Error("Invalid patch proposal.");
    setAnswer(ad.proposal);setStage("review");
-   try{const history=JSON.parse(localStorage.getItem("repopilot-runs")||"[]");history.unshift({at:new Date().toISOString(),repo:repoUrl,status:"proposal-ready",patches:ad.proposal.patches.length});localStorage.setItem("repopilot-runs",JSON.stringify(history.slice(0,50)))}catch{}
+   try{const history=JSON.parse(localStorage.getItem("repopilot-runs")||"[]");history.unshift({at:new Date().toISOString(),repo:repository.url,status:"proposal-ready",patches:ad.proposal.patches.length});localStorage.setItem("repopilot-runs",JSON.stringify(history.slice(0,50)))}catch{}
   }catch(e){setStage(failureStage);setError(e instanceof Error?e.message:"Agent failed")}finally{setBusy(false)}
  }
  function reject(){setApproved(false);setAnswer(null);setStage("rejected");setResult(null)} async function apply(){if(busy||applying||result||!answer?.patches?.length||!approved||!meta?.repository||!meta?.branch)return;setStage("applying");setApplying(true);setError("");try{const branch="repopilot/approved-"+Date.now();const base=meta.branch;const r=await fetch("/api/apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({repo:meta.repository,branch,base,files:answer.patches.map((p:Patch)=>({path:p.path,content:p.newText,oldText:p.oldText})),message:"fix: apply RepoPilot approved patch",createPr:true,approved:true})});const d=await r.json();if(!r.ok)throw Error(d.error);setResult(d);setStage("applied")}catch(e){setStage("apply-error");setError(e instanceof Error?e.message:"Apply failed")}finally{setApplying(false)}}

@@ -40,7 +40,8 @@ async function fixture(overrides = {}) {
     // context/proposal/write requests are intercepted; nothing leaves the fixture.
     if (url.pathname === '/api/health' && overrides.health === 'local') return route.continue();
     const kind = url.pathname.split('/').at(-1);
-    const defaults = { health: { json: ready }, context: { json: evidence }, propose: { json: { proposal } } };
+    const requested = url.pathname === '/api/context' ? calls.at(-1).body.repoUrl.split('/').slice(-2).join('/') : evidence.repository;
+    const defaults = { health: { json: ready }, context: { json: { ...evidence, repository: requested } }, propose: { json: { proposal } } };
     const response = overrides[kind] ?? defaults[kind];
     if (!response) return route.abort();
     return route.fulfill(typeof response === 'function' ? await response() : response);
@@ -145,4 +146,31 @@ test('runtime checking locks inputs; a reviewed proposal applies only to retriev
     assert.equal(await row(page, '2. Generate proposal').textContent(), 'REJECTED');
     assert.equal(await apply(page).count(), 0);
   } finally { release(); await page.close(); }
+});
+
+test('agent refuses repository evidence from a different repository before proposing or writing', async () => {
+  const { page, calls } = await fixture({ context: { json: { ...evidence, repository: 'fixture/other' } } });
+  try {
+    await run(page).click();
+    await page.getByText('Repository evidence did not match the requested repository.', { exact: true }).waitFor({timeout: 2500});
+    await statuses(page, 'DONE', 'FAILED', 'WAITING');
+    assert.deepEqual(calls.map(c => c.path), ['/api/health','/api/context']);
+    assert.equal(await page.getByText('REPOSITORY EVIDENCE', {exact:true}).count(),0);
+    assert.equal(await apply(page).count(),0);
+  } finally { await page.close(); }
+});
+test('agent validates repository URL before contacting any API and normalizes valid input', async () => {
+  const { page, calls } = await fixture({ context: { json: { ...evidence, repository: 'FIXTURE/FIRST' } } });
+  try {
+    const input = page.getByPlaceholder('GitHub repository URL');
+    await input.fill('https://github.com@outside.example/fixture/first');
+    await run(page).click();
+    await page.getByText('Enter a public GitHub repository URL.', {exact:true}).waitFor({timeout:2500});
+    assert.deepEqual(calls, []);
+    await input.fill(' http://www.github.com/fixture/first.git/ ');
+    await run(page).click();
+    await page.getByRole('heading', { name:'Fixture proposal' }).waitFor({timeout:2500});
+    assert.equal(calls.find(c=>c.path==='/api/context').body.repoUrl,'https://github.com/fixture/first');
+    assert.equal(await apply(page).isDisabled(),true);
+  }finally{await page.close();}
 });
