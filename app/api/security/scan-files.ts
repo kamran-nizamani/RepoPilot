@@ -7,6 +7,7 @@ const rules=[
 ];
 
 const MAX_FILES = 120;
+const MAX_CONCURRENT_SOURCE_READS = 8;
 const MAX_CHARS = 30_000;
 const MAX_FINDINGS = 100;
 
@@ -75,11 +76,14 @@ export async function scanFiles(
     }
     findings.splice(lo, 0, finding);
   }
-  await Promise.all(selected.map(async ({ path }) => {
+  async function scanOne({ path }: Candidate) {
     let prefix: Awaited<ReturnType<typeof readPrefix>>;
     try {
       const response = await readFile(path);
-      if (!response.ok) return;
+      if (!response.ok) {
+        await response.body?.cancel().catch(() => undefined);
+        return;
+      }
       prefix = await readPrefix(response);
     } catch {
       return;
@@ -93,7 +97,17 @@ export async function scanFiles(
         retain({id: rule.id, severity: rule.severity, path, line: i + 1, message: rule.message});
       });
     }
-  }));
+  }
+  // Claim one selected path at a time and keep its slot until its response
+  // body is consumed or cancelled. A failed read does not stop other workers.
+  let next = 0;
+  async function worker() {
+    while (next < selected.length) {
+      const candidate = selected[next++];
+      await scanOne(candidate);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(MAX_CONCURRENT_SOURCE_READS, selected.length) }, worker));
   return { eligible: candidates.length, attempted: selected.length, scanned,
     failed: selected.length - scanned, truncatedFiles, findingsCapped, findings };
 }

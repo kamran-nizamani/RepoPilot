@@ -29,7 +29,7 @@ const request = (url = repoUrl) => new Request("http://localhost/api/risk", {
   method: "POST", body: JSON.stringify({ repoUrl: url })
 });
 
-function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = false, movingBranch = false, manifestFailure = false, manifestResponses = {} } = {}) {
+function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = false, movingBranch = false, manifestFailure = false, manifestResponses = {}, sourcePaths = ["src/app.js"], sourceResponse } = {}) {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url, options) => {
     calls.push(String(url));
@@ -40,10 +40,12 @@ function setup(t, { branchStatus = 200, invalidRevision = false, wrongTree = fal
         commit: { tree: { sha: treeSha } } } }, branchStatus);
     if (url === api + "/git/trees/" + treeSha + "?recursive=1")
       return json({ sha: wrongTree ? "c".repeat(40) : treeSha, truncated: false,
-        tree: [{ type: "blob", path: "src/app.js" }] });
+        tree: sourcePaths.map(path => ({ type: "blob", path })) });
     // Model the previous branch-based reads as a different revision.
     if (url === api + "/git/trees/" + encodeURIComponent(branch) + "?recursive=1")
       return json({ tree: [{ type: "blob", path: "src/app.js" }], truncated: false });
+    if (sourceResponse && String(url).startsWith(raw + "/" + commit + "/src/"))
+      return sourceResponse(String(url));
     if (url === raw + "/" + commit + "/src/app.js")
       return new Response("eval(input)");
     const manifest = String(url).split("/").at(-1);
@@ -224,4 +226,30 @@ test("manifest byte budget cancels oversized streams and accepts exact byte limi
   assert.equal(report.coverage.statuses[3].status, "counted");
   assert.ok(cancelled);
   assert.ok(pulls <= 3);
+});
+
+test("combined risk route limits source concurrency including response consumption", async t => {
+  let active = 0, peak = 0;
+  const sourcePaths = Array.from({length: 20}, (_, i) => "src/" + i + ".js");
+  setup(t, {sourcePaths, sourceResponse() {
+    active++;
+    peak = Math.max(peak, active);
+    return new Response(new ReadableStream({
+      async pull(controller) {
+        await new Promise(resolve => setTimeout(resolve, 5));
+        active--;
+        controller.enqueue(new TextEncoder().encode("eval(input)"));
+        controller.close();
+      },
+    }, {highWaterMark: 0}));
+  }});
+  const response = await risk(request());
+  assert.equal(response.status, 200);
+  const report = await response.json();
+  assert.equal(peak, 8);
+  assert.equal(active, 0);
+  assert.equal(report.security.attempted, 20);
+  assert.equal(report.security.scanned, 20);
+  assert.equal(report.security.findings.length, 20);
+  assert.equal(report.dependencies.totalDeclared, 1);
 });
