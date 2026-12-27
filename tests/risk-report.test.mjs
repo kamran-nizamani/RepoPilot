@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildRiskReport, isPartialSecurityScan } from "../app/dashboard/risk-report.ts";
+import { buildRiskReport, isPartialSecurityScan, riskSnapshotStatus } from "../app/dashboard/risk-report.ts";
 
 const complete = {
   repository: "fixture/repo", branch: "main", eligible: 0, attempted: 0,
@@ -40,4 +40,14 @@ test("export projects only explicit metadata and keeps the two branch identities
   assert.equal(report.dependencies.branch, "changed-branch");
   assert.equal(report.exportedAt, "2026-12-27T00:00:00Z");
   assert.doesNotMatch(JSON.stringify(report), /PRIVATE_/);
+});
+
+test("only matching verifiable commit and repository identities are a shared revision", () => {
+  const sha = "a".repeat(40), other = "b".repeat(40);
+  const security = { ...complete, commitSha: sha };
+  assert.equal(riskSnapshotStatus(security, { ...dependencies, commitSha: sha }), "same_revision");
+  assert.equal(riskSnapshotStatus(security, { ...dependencies, repository: "other/repo", commitSha: sha }), "different_revisions");
+  assert.equal(riskSnapshotStatus(security, { ...dependencies, commitSha: other }), "different_revisions");
+  assert.equal(riskSnapshotStatus(security, { ...dependencies, commitSha: "main" }), "unknown");
+  assert.equal(riskSnapshotStatus(security, dependencies), "unknown");
 });

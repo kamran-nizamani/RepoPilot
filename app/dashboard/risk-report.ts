@@ -10,6 +10,7 @@ export type RiskFinding = {
 export type SecurityResult = {
   repository: string;
   branch: string;
+  commitSha?: string;
   eligible: number;
   attempted: number;
   scanned: number;
@@ -23,6 +24,7 @@ export type SecurityResult = {
 export type DependencyResult = {
   repository: string;
   branch: string;
+  commitSha?: string;
   totalDeclared: number;
   manifests: { file: string; count: number }[];
 };
@@ -32,14 +34,27 @@ export function isPartialSecurityScan(scan: SecurityResult) {
     scan.truncatedFiles > 0 || scan.treeTruncated || scan.findingsCapped;
 }
 
+function normalizedCommit(value: unknown) {
+  return typeof value === "string" && /^[a-f0-9]{40}$/i.test(value) ? value.toLowerCase() : null;
+}
+
+export function riskSnapshotStatus(security: SecurityResult, dependencies: DependencyResult) {
+  const left = normalizedCommit(security.commitSha), right = normalizedCommit(dependencies.commitSha);
+  if (!left || !right || !security.repository || !dependencies.repository) return "unknown";
+  return left === right && security.repository.toLowerCase() === dependencies.repository.toLowerCase()
+    ? "same_revision" : "different_revisions";
+}
+
 export function buildRiskReport(security: SecurityResult, dependencies: DependencyResult,
   exportedAt: string) {
   return {
     schemaVersion: 1,
     exportedAt,
+    snapshotStatus: riskSnapshotStatus(security, dependencies),
     security: {
       repository: security.repository,
       branch: security.branch,
+      commitSha: normalizedCommit(security.commitSha),
       coverage: {
         eligible: security.eligible,
         attempted: security.attempted,
@@ -55,13 +70,14 @@ export function buildRiskReport(security: SecurityResult, dependencies: Dependen
     dependencies: {
       repository: dependencies.repository,
       branch: dependencies.branch,
+      commitSha: normalizedCommit(dependencies.commitSha),
       totalDeclared: dependencies.totalDeclared,
       manifests: dependencies.manifests.map(({ file, count }) => ({ file, count })),
     },
     limitations: [
       "Lightweight static signals only; not a full security audit. No findings does not mean secure.",
       "Dependency counts are heuristics from selected manifests, not an installed inventory or advisory audit.",
-      "Security and dependency scans are separate branch reads, not pinned to the same commit.",
+      "Each scan resolves its own revision. Compare the commit identities and snapshot status; scans are not guaranteed to be pinned to the same commit.",
     ],
   };
 }
