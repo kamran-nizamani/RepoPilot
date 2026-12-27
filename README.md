@@ -62,6 +62,10 @@ The web application includes:
 - Observability
 - Patch review
 
+### Prepare an agent investigation from an issue
+
+On **Issues**, load a public repository and use **Prepare agent** next to a returned issue. The Agent workspace opens with the canonical repository and issue number prefilled. Review the issue on GitHub and enter reproduction details or search terms yourself; the issue title, body and labels are not copied into the agent prompt. Opening the handoff does not call the model, retrieve additional source, or authorize writes. Changing the repository clears the selected issue and its prefilled prompt. The existing explicit Run and patch-review steps still apply.
+
 ## Safety model
 
 RepoPilot is intentionally approval-gated.
