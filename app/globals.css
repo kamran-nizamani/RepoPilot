@@ -4,3 +4,7 @@
 .issue-filters .agentinput{display:block;margin:6px 0 0;font:inherit}
 .issue-filters button{min-height:42px}
 .issue-filters button:disabled{opacity:.5;cursor:default;transform:none}
+
+.issue-handoff-row{align-items:center;flex-wrap:wrap}
+.issue-handoff-row .issue{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.issue-handoff-row .btn{flex-shrink:0}
