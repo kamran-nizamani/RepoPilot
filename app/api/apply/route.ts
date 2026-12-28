@@ -90,7 +90,9 @@ export async function POST(req: Request) {
 
         // Apply the proposed replacement to the complete current file.
         // Never replace an existing file with only the patch fragment.
-        const updatedContent = current.replace(oldText, proposedContent);
+        // A replacement string would interpret $-sequences (such as $& and
+        // $$). A function returns the exact reviewed text without expansion.
+        const updatedContent = current.replace(oldText, () => proposedContent);
 
         const payload = {
           message,
