@@ -77,7 +77,7 @@ Repository source is retrieved for analysis. No GitHub write is performed.
 The model receives only retrieved repository evidence and is instructed not to invent files or claim execution it did not perform.
 
 ### Approval phase
-A user must explicitly approve a proposed patch before the GitHub write endpoint accepts it.
+A user must explicitly approve a proposed patch before the GitHub write endpoint accepts it. Replacement text for an existing file is applied literally, including JavaScript dollar sequences; unmodified surrounding content is retained. This does not make the multi-file write operation atomic or replace server authorization.
 
 ### Write phase
 Approved changes are written to a separate branch. Before updating an existing file, RepoPilot verifies that the proposed oldText still exists in the current file. This helps prevent stale patches from silently overwriting newer work.
