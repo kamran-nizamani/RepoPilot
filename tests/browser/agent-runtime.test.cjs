@@ -174,3 +174,21 @@ test('agent validates repository URL before contacting any API and normalizes va
     assert.equal(await apply(page).isDisabled(),true);
   }finally{await page.close();}
 });
+
+test('ambiguous approved patch exposes the branch to review, never reports a PR', async () => {
+  const message = 'Ambiguous patch for example.js: multiple matches for oldText. No write was made for that file; review approval branch repopilot/fixture for any earlier changes.';
+  const { page, calls } = await fixture({
+    apply: { status: 409, json: { error: message, branch: 'repopilot/fixture' } },
+  });
+  try {
+    await run(page).click();
+    await page.getByRole('heading', { name: 'Fixture proposal' }).waitFor();
+    await page.getByRole('checkbox').check();
+    await apply(page).click();
+    await page.getByText(message, { exact: true }).waitFor();
+    assert.equal(await row(page, '4. GitHub write').textContent(), 'FAILED');
+    assert.equal(await page.getByRole('heading', { name: 'Pull request created' }).count(), 0);
+    assert.equal(await page.getByRole('link', { name: 'Open pull request ↗' }).count(), 0);
+    assert.equal(calls.filter(c => c.path === '/api/apply').length, 1);
+  } finally { await page.close(); }
+});
