@@ -82,17 +82,29 @@ export async function POST(req: Request) {
         const current = await raw.text();
         const oldText = rawFile.oldText;
 
-        if (!current.includes(oldText)) {
+        const firstMatch = current.indexOf(oldText);
+        if (firstMatch < 0) {
           throw Error(
             `Patch is stale or no longer matches ${path}; no write was made for that file.`
           );
         }
 
-        // Apply the proposed replacement to the complete current file.
-        // Never replace an existing file with only the patch fragment.
-        // A replacement string would interpret $-sequences (such as $& and
-        // $$). A function returns the exact reviewed text without expansion.
-        const updatedContent = current.replace(oldText, () => proposedContent);
+        // Exact text alone cannot identify which occurrence was reviewed.
+        // Search from firstMatch + 1 so overlapping occurrences count too.
+        // An empty anchor is meaningful only for an actually empty file.
+        const ambiguity = oldText.length === 0
+          ? (current.length > 0 ? "empty oldText" : null)
+          : (current.indexOf(oldText, firstMatch + 1) >= 0 ? "multiple matches for oldText" : null);
+        if (ambiguity) {
+          return NextResponse.json(
+            { error: `Ambiguous patch for ${path}: ${ambiguity}. No write was made for that file; review approval branch ${branch} for any earlier changes.`, branch },
+            { status: 409 }
+          );
+        }
+
+        // Slice at the single verified occurrence. This preserves the complete
+        // surrounding file and treats all reviewed replacement characters literally.
+        const updatedContent = current.slice(0, firstMatch) + proposedContent + current.slice(firstMatch + oldText.length);
 
         const payload = {
           message,
