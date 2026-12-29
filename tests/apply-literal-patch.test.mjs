@@ -12,10 +12,11 @@ const hook = registerHooks({
 const { POST } = await import('../app/api/apply/route.ts');
 hook.deregister();
 
-async function applyFixture(t, replacement) {
+async function applyFixture(t, replacement, fixture = {}) {
   const repository = 'fixture/repo', branch = 'repopilot/fixture', path = 'example.js';
-  const oldText = 'const x = 1;';
+  const oldText = fixture.oldText ?? 'const x = 1;';
   const prefix = '// before\n', suffix = '\n// after';
+  const current = fixture.current ?? prefix + oldText + suffix;
   const calls = [], writes = [];
   const previous = process.env.GITHUB_TOKEN;
   process.env.GITHUB_TOKEN = 'synthetic-only';
@@ -34,7 +35,7 @@ async function applyFixture(t, replacement) {
     if (url === base + '/contents/' + path + '?ref=' + encodeURIComponent(branch) && method === 'GET')
       return Response.json({ sha: 'fixture-file', download_url: 'https://fixture.invalid/raw' });
     if (url === 'https://fixture.invalid/raw' && method === 'GET')
-      return new Response(prefix + oldText + suffix);
+      return new Response(current);
     if (url === base + '/contents/' + path && method === 'PUT') {
       const body = JSON.parse(options.body);
       assert.equal(body.branch, branch);
@@ -51,9 +52,19 @@ async function applyFixture(t, replacement) {
       files: [{ path, oldText, content: replacement }],
     }),
   }));
-  assert.equal(response.status, 200, JSON.stringify(await response.json()));
-  assert.equal(calls.length, 5);
-  assert.deepEqual(writes, [prefix + replacement + suffix]);
+  const body = await response.json();
+  if (fixture.conflict) {
+    assert.equal(response.status, 409, JSON.stringify(body));
+    assert.match(body.error, fixture.conflict);
+    assert.equal(body.branch, branch);
+    assert.ok(body.error.includes(branch));
+    assert.equal(calls.length, 4);
+    assert.deepEqual(writes, []);
+  } else {
+    assert.equal(response.status, 200, JSON.stringify(body));
+    assert.equal(calls.length, 5);
+    assert.deepEqual(writes, [fixture.expected ?? prefix + replacement + suffix]);
+  }
 }
 
 test('approved replacement preserves literal JavaScript dollar sequences in outgoing file bytes', async t => {
@@ -63,4 +74,22 @@ test('approved replacement preserves literal JavaScript dollar sequences in outg
 test('ordinary replacement and empty deletion still preserve untouched file content', async t => {
   await t.test('ordinary', child => applyFixture(child, 'const x = 2;'));
   await t.test('delete', child => applyFixture(child, ''));
+});
+
+test('approval rejects ambiguous oldText anchors without writing a file', async t => {
+  await t.test('repeated', child => applyFixture(child, 'updated', {
+    current: 'same\nother\nsame', oldText: 'same', conflict: /multiple matches/i,
+  }));
+  await t.test('overlapping', child => applyFixture(child, 'updated', {
+    current: 'aaa', oldText: 'aa', conflict: /multiple matches/i,
+  }));
+  await t.test('empty in nonempty file', child => applyFixture(child, 'updated', {
+    current: 'unchanged', oldText: '', conflict: /empty oldText/i,
+  }));
+  await t.test('empty file can be filled', child => applyFixture(child, '$& literal', {
+    current: '', oldText: '', expected: '$& literal',
+  }));
+  await t.test('unique multiline anchor', child => applyFixture(child, 'replacement', {
+    current: 'same\ncontext\nsame', oldText: 'context\nsame', expected: 'same\nreplacement',
+  }));
 });
