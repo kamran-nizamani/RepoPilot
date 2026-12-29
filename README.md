@@ -80,7 +80,7 @@ The model receives only retrieved repository evidence and is instructed not to i
 A user must explicitly approve a proposed patch before the GitHub write endpoint accepts it. Replacement text for an existing file is applied literally, including JavaScript dollar sequences; unmodified surrounding content is retained. This does not make the multi-file write operation atomic or replace server authorization.
 
 ### Write phase
-Approved changes are written to a separate branch. Before updating an existing file, RepoPilot verifies that the proposed oldText still exists in the current file. This helps prevent stale patches from silently overwriting newer work.
+Approved changes are written to a separate branch. Before updating an existing file, RepoPilot verifies that the proposed oldText identifies a single occurrence, including overlapping matches; an empty anchor is accepted only for an empty file. An ambiguous anchor returns HTTP 409 without writing that file. The approval branch has already been created and earlier files may have been updated, so review the branch and propose a more specific anchor before retrying. This is not revision binding or atomic multi-file application.
 
 RepoPilot does not automatically merge pull requests.
 
