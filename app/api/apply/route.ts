@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 
-type PatchFile = { path?: unknown; oldText?: unknown; content?: unknown };
+type PatchFile = { path?: unknown; oldText?: string; content: string };
+
+function hasValidText(file: unknown): file is PatchFile {
+  if (!file || typeof file !== "object" || Array.isArray(file)) return false;
+  const raw = file as Record<string, unknown>;
+  return typeof raw.content === "string" && raw.content.isWellFormed() &&
+    (raw.oldText === undefined || (typeof raw.oldText === "string" && raw.oldText.isWellFormed()));
+}
 
 export async function POST(req: Request) {
   try {
@@ -30,6 +37,15 @@ export async function POST(req: Request) {
 
     if (!repo || !Array.isArray(files) || files.length === 0) {
       return NextResponse.json({ error: "Approval payload is incomplete." }, { status: 400 });
+    }
+
+    // Reject lossy UTF-16 conversion and implicit replacement coercion for
+    // every proposed file before the approval branch is created.
+    if (!files.every(hasValidText)) {
+      return NextResponse.json(
+        { error: "Every patch must contain explicit valid Unicode text for content and any oldText anchor." },
+        { status: 400 }
+      );
     }
 
     const h = {
@@ -69,7 +85,7 @@ export async function POST(req: Request) {
         throw Error(`Could not read current content for ${path}.`);
       }
 
-      const proposedContent = String(rawFile.content ?? "");
+      const proposedContent = rawFile.content;
 
       if (existing) {
         if (typeof rawFile.oldText !== "string") {
@@ -79,7 +95,19 @@ export async function POST(req: Request) {
         const raw = await fetch(existing.download_url, { headers: h });
         if (!raw.ok) throw Error(`Could not verify current content for ${path}.`);
 
-        const current = await raw.text();
+        // Response.text() strips a leading BOM and substitutes malformed
+        // UTF-8. Preserve the BOM as text and fail on undecodable bytes so
+        // untouched file content cannot silently change during a patch.
+        const bytes = await raw.arrayBuffer();
+        let current: string;
+        try {
+          current = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+        } catch {
+          return NextResponse.json(
+            { error: `Existing file ${path} is not valid UTF-8. No write was made for that file; review approval branch ${branch} for any earlier changes.`, branch },
+            { status: 409 }
+          );
+        }
         const oldText = rawFile.oldText;
 
         const firstMatch = current.indexOf(oldText);
