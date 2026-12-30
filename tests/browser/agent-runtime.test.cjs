@@ -175,8 +175,10 @@ test('agent validates repository URL before contacting any API and normalizes va
   }finally{await page.close();}
 });
 
-test('ambiguous approved patch exposes the branch to review, never reports a PR', async () => {
-  const message = 'Ambiguous patch for example.js: multiple matches for oldText. No write was made for that file; review approval branch repopilot/fixture for any earlier changes.';
+for (const [label, message] of [
+  ['ambiguous anchor', 'Ambiguous patch for example.js: multiple matches for oldText. No write was made for that file; review approval branch repopilot/fixture for any earlier changes.'],
+  ['invalid UTF-8', 'Existing file example.js is not valid UTF-8. No write was made for that file; review approval branch repopilot/fixture for any earlier changes.'],
+]) test(label + ' exposes the branch to review, never reports a PR', async () => {
   const { page, calls } = await fixture({
     apply: { status: 409, json: { error: message, branch: 'repopilot/fixture' } },
   });
