@@ -33,14 +33,14 @@ async function applyFixture(t, replacement, fixture = {}) {
     if (url === base + '/git/refs' && method === 'POST')
       return Response.json({}, { status: 201 });
     if (url === base + '/contents/' + path + '?ref=' + encodeURIComponent(branch) && method === 'GET')
-      return Response.json({ sha: 'fixture-file', download_url: 'https://fixture.invalid/raw' });
+      return fixture.missing ? new Response(null, { status: 404 }) : Response.json({ sha: 'fixture-file', download_url: 'https://fixture.invalid/raw' });
     if (url === 'https://fixture.invalid/raw' && method === 'GET')
       return new Response(current);
     if (url === base + '/contents/' + path && method === 'PUT') {
       const body = JSON.parse(options.body);
       assert.equal(body.branch, branch);
-      assert.equal(body.sha, 'fixture-file');
-      writes.push(Buffer.from(body.content, 'base64').toString('utf8'));
+      assert.equal(body.sha, fixture.missing ? undefined : 'fixture-file');
+      writes.push(Buffer.from(body.content, 'base64'));
       return Response.json({}, { status: 200 });
     }
     throw new Error('Unexpected fixture fetch: ' + method + ' ' + url);
@@ -49,11 +49,16 @@ async function applyFixture(t, replacement, fixture = {}) {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       repo: repository, branch, base: 'main', approved: true, createPr: false,
-      files: [{ path, oldText, content: replacement }],
+      files: [{ path, oldText, content: replacement }, ...(fixture.extraFiles ?? [])],
     }),
   }));
   const body = await response.json();
-  if (fixture.conflict) {
+  if (fixture.preflight) {
+    assert.equal(response.status, 400, JSON.stringify(body));
+    assert.match(body.error, /valid Unicode text/i);
+    assert.deepEqual(calls, []);
+    assert.deepEqual(writes, []);
+  } else if (fixture.conflict) {
     assert.equal(response.status, 409, JSON.stringify(body));
     assert.match(body.error, fixture.conflict);
     assert.equal(body.branch, branch);
@@ -62,8 +67,8 @@ async function applyFixture(t, replacement, fixture = {}) {
     assert.deepEqual(writes, []);
   } else {
     assert.equal(response.status, 200, JSON.stringify(body));
-    assert.equal(calls.length, 5);
-    assert.deepEqual(writes, [fixture.expected ?? prefix + replacement + suffix]);
+    assert.equal(calls.length, fixture.missing ? 4 : 5);
+    assert.deepEqual(writes, [Buffer.from(fixture.expected ?? prefix + replacement + suffix, 'utf8')]);
   }
 }
 
@@ -92,4 +97,31 @@ test('approval rejects ambiguous oldText anchors without writing a file', async 
   await t.test('unique multiline anchor', child => applyFixture(child, 'replacement', {
     current: 'same\ncontext\nsame', oldText: 'context\nsame', expected: 'same\nreplacement',
   }));
+});
+
+test('approved text edits preserve exact surrounding UTF-8 bytes and reject lossy conversion', async t => {
+  await t.test('BOM, CRLF, Sindhi, supplementary and genuine replacement character', child => applyFixture(child, 'const x = 2;', {
+    current: '\uFEFF// سنڌي 🚀 �\r\nconst x = 1;\r\n',
+    expected: '\uFEFF// سنڌي 🚀 �\r\nconst x = 2;\r\n',
+  }));
+  await t.test('invalid UTF-8 cannot be rewritten as replacement characters', child => applyFixture(child, 'const x = 2;', {
+    current: Buffer.concat([Buffer.from([0xff]), Buffer.from('const x = 1;')]),
+    conflict: /not valid UTF-8/i,
+  }));
+  await t.test('explicit empty new file remains supported', child => applyFixture(child, '', {
+    missing: true, oldText: '', expected: '',
+  }));
+});
+
+test('malformed approval text is rejected before creating an approval branch', async t => {
+  for (const [label, replacement, fixture] of [
+    ['unpaired high surrogate', 'a\uD800', {}],
+    ['unpaired low surrogate', 'a\uDC00', { missing: true, oldText: '' }],
+    ['malformed anchor', 'valid', { oldText: '\uD800' }],
+    ['missing content', undefined, {}],
+    ['non-string content', { text: 'not reviewed' }, {}],
+    ['malformed later file', 'valid', { extraFiles: [{ path: 'later.js', oldText: '', content: '\uD800' }] }],
+  ]) {
+    await t.test(label, child => applyFixture(child, replacement, { ...fixture, preflight: true }));
+  }
 });
