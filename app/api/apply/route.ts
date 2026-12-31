@@ -1,12 +1,21 @@
 import { NextResponse } from "next/server";
 
-type PatchFile = { path?: unknown; oldText?: string; content: string };
+type PatchFile = { path: string; oldText?: string; content: string };
 
-function hasValidText(file: unknown): file is PatchFile {
+function hasValidText(file: unknown): boolean {
   if (!file || typeof file !== "object" || Array.isArray(file)) return false;
   const raw = file as Record<string, unknown>;
   return typeof raw.content === "string" && raw.content.isWellFormed() &&
     (raw.oldText === undefined || (typeof raw.oldText === "string" && raw.oldText.isWellFormed()));
+}
+
+// Encode each literal filename component separately; slash is the only
+// separator. Reject ambiguous URL/path syntax before any remote mutation.
+function encodePatchPath(path: unknown): string | null {
+  if (typeof path !== "string" || !path.isWellFormed() || /[\\\u0000-\u001f\u007f]/.test(path)) return null;
+  const parts = path.split("/");
+  if (parts.some(part => !part || part === "." || part === ".." || part.toLowerCase() === ".git")) return null;
+  return parts.map(encodeURIComponent).join("/");
 }
 
 export async function POST(req: Request) {
@@ -48,6 +57,17 @@ export async function POST(req: Request) {
       );
     }
 
+    const destinations = new Set<string>();
+    const patches: { file: PatchFile; encodedPath: string }[] = [];
+    for (const file of files as PatchFile[]) {
+      const encodedPath = encodePatchPath(file.path);
+      if (encodedPath === null || destinations.has(encodedPath)) {
+        return NextResponse.json({ error: "Every patch must have a valid, unique relative file path." }, { status: 400 });
+      }
+      destinations.add(encodedPath);
+      patches.push({ file, encodedPath });
+    }
+
     const h = {
       Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
       Accept: "application/vnd.github+json",
@@ -69,13 +89,10 @@ export async function POST(req: Request) {
     });
     if (!br.ok) throw Error("Could not create approval branch.");
 
-    for (const rawFile of files as PatchFile[]) {
-      const path = String(rawFile.path || "");
-      if (!path || path.startsWith("/") || path.includes("..")) {
-        throw Error(`Unsafe patch path: ${path}`);
-      }
+    for (const { file: rawFile, encodedPath } of patches) {
+      const path = rawFile.path;
 
-      const contentUrl = `https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`;
+      const contentUrl = `https://api.github.com/repos/${repo}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`;
       const cr = await fetch(contentUrl, { headers: h });
 
       let existing: any = null;
@@ -142,7 +159,7 @@ export async function POST(req: Request) {
         };
 
         const wr = await fetch(
-          `https://api.github.com/repos/${repo}/contents/${path}`,
+          `https://api.github.com/repos/${repo}/contents/${encodedPath}`,
           { method: "PUT", headers: h, body: JSON.stringify(payload) }
         );
         if (!wr.ok) throw Error(`Could not write ${path}.`);
@@ -159,7 +176,7 @@ export async function POST(req: Request) {
         };
 
         const wr = await fetch(
-          `https://api.github.com/repos/${repo}/contents/${path}`,
+          `https://api.github.com/repos/${repo}/contents/${encodedPath}`,
           { method: "PUT", headers: h, body: JSON.stringify(payload) }
         );
         if (!wr.ok) throw Error(`Could not write ${path}.`);
