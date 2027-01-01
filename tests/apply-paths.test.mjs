@@ -12,7 +12,8 @@ hook.deregister();
 
 const baseUrl = 'https://api.github.com/repos/fixture/repo';
 const branch = 'repopilot/fixture';
-async function run(t, paths, { exists = false } = {}) {
+async function run(t, paths, { exists = false, repo = 'fixture/repo', expectedRepo = 'fixture/repo' } = {}) {
+  const baseUrl = 'https://api.github.com/repos/' + expectedRepo;
   const previous = process.env.GITHUB_TOKEN;
   process.env.GITHUB_TOKEN = 'synthetic-only';
   t.after(() => {
@@ -35,7 +36,7 @@ async function run(t, paths, { exists = false } = {}) {
   const res = await POST(new Request('http://fixture.local/api/apply', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      repo: 'fixture/repo', branch, approved: true, createPr: false,
+      repo, branch, approved: true, createPr: false,
       files: paths.map(path => ({ path, content: 'new', oldText: exists ? 'old' : '' })),
     }),
   }));
@@ -69,6 +70,34 @@ test('invalid or repeated paths fail before creating a branch, even as a later f
       assert.equal(status, 400, JSON.stringify(body));
       assert.match(body.error, /path/i);
       assert.deepEqual(calls, []);
+    });
+  }
+});
+
+test('approval rejects noncanonical repository identities before any remote request', async t => {
+  for (const repo of [
+    'fixture/other/../repo', 'fixture/%2e%2e/repo', 'fixture/./repo',
+    'fixture/repo?ref=other', 'fixture/repo#other', 'fixture/repo/',
+    'fixture/repo.git', 'fixture/repo.GIT', 'fixture/.', 'fixture/..',
+    'fixture/repo\n', ' fixture/repo', 'fixture/repo ',
+    'https://github.com/fixture/repo', 'fixture/repo/extra',
+    'fixture\\repo', 42, ['fixture/repo'], { owner: 'fixture', name: 'repo' },
+  ]) {
+    await t.test(JSON.stringify(repo), async child => {
+      const { status, body, calls } = await run(child, ['valid.txt'], { repo });
+      assert.equal(status, 400, JSON.stringify(body));
+      assert.match(body.error, /repository/i);
+      assert.deepEqual(calls, []);
+    });
+  }
+});
+
+test('canonical repository names preserve the exact approved URL destination', async t => {
+  for (const repo of ['fixture/repo', 'Example-Owner/Tool_v1.2-beta', 'fixture/.github']) {
+    await t.test(repo, async child => {
+      const { status, calls } = await run(child, ['valid.txt'], { repo, expectedRepo: repo });
+      assert.equal(status, 200);
+      assert.ok(calls.every(([, url]) => url.startsWith('https://api.github.com/repos/' + repo + '/')));
     });
   }
 });
