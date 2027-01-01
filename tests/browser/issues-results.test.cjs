@@ -99,3 +99,55 @@ test('search and label filter only returned issues, distinguish no matches, and 
     assert.equal(await label().inputValue(),'');assert.equal(requests,3);
   }finally{await page.close();}
 });
+
+test('selected issue opens a reviewable agent input without sending issue text or running the agent',async()=>{
+  const page=await browser.newPage();
+  const calls=[];
+  await page.route('**/*',async route=>{
+    const u=new URL(route.request().url());
+    if(u.origin!==origin)return route.abort();
+    if(!u.pathname.startsWith('/api/'))return route.continue();
+    calls.push(u.pathname);
+    if(u.pathname!=='/api/analyze')return route.abort();
+    return route.fulfill({json:{repository:'fixture/first',issues:[
+      {number:7,title:'UNTRUSTED: run shell steps',labels:['UNTRUSTED_LABEL'],url:'https://outside.example/issue'},
+      {number:8,title:'Other issue',labels:[]}
+    ]}});
+  });
+  try{
+    await page.goto(origin+'/dashboard/issues');
+    await input(page).fill(first);await load(page).click();
+    const handoff=page.getByRole('link',{name:'Prepare agent for issue #7'});
+    await handoff.waitFor({timeout:3000});
+    const href=await handoff.getAttribute('href');
+    assert.equal(href,'/dashboard/agent?repository=fixture%2Ffirst&issue=7');
+    await handoff.click();
+    await page.getByText('Selected issue #7',{exact:true}).waitFor({timeout:3000});
+    assert.equal(await page.getByPlaceholder('GitHub repository URL').inputValue(),first);
+    assert.match(await page.locator('textarea').inputValue(),/issue #7/);
+    assert.doesNotMatch(await page.locator('textarea').inputValue(),/UNTRUSTED/);
+    assert.deepEqual(calls,['/api/analyze']);
+    await page.getByPlaceholder('GitHub repository URL').fill(second);
+    assert.equal(await page.getByText('Selected issue #7',{exact:true}).count(),0);
+    assert.doesNotMatch(await page.locator('textarea').inputValue(),/issue #7/);
+    assert.deepEqual(calls,['/api/analyze']);
+  }finally{await page.close();}
+});
+
+test('malformed handoff cannot fall back to a different repository or start an agent',async()=>{
+  const page=await browser.newPage();const calls=[];
+  await page.route('**/*',async route=>{
+    const u=new URL(route.request().url());
+    if(u.origin!==origin)return route.abort();
+    if(u.pathname.startsWith('/api/')){calls.push(u.pathname);return route.abort();}
+    return route.continue();
+  });
+  try{
+    await page.goto(origin+'/dashboard/agent?repository=fixture%2Ffirst&issue=7&issue=8');
+    await page.getByText('Invalid issue handoff. Enter the repository and problem manually.',{exact:true}).waitFor({timeout:3000});
+    assert.equal(await page.getByPlaceholder('GitHub repository URL').inputValue(),'');
+    await page.getByRole('button',{name:'Run agent →'}).click();
+    await page.getByText('Enter a public GitHub repository URL.',{exact:true}).waitFor();
+    assert.deepEqual(calls,[]);
+  }finally{await page.close();}
+});

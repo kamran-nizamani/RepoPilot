@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
-import {issueResults,parseIssueRepository,issueLabels,filterIssues,type IssueResults} from "./issue-results";
+import {issueResults,parseIssueRepository,issueLabels,filterIssues,issueHandoffHref,type IssueResults} from "./issue-results";
 
 export default function Issues() {
   const [url,setUrl]=useState("https://github.com/kamran-nizamani/RepoPilot");
@@ -67,13 +67,17 @@ export default function Issues() {
             <p className="muted" role="status">Showing {visible.length} of {results.issues.length} returned issues</p>
           </>}
           {visible.length?visible.map(i=>
-            <a className="rowline issue" href={i.url} target="_blank" rel="noreferrer" key={i.number}>
-              <span>{`#${i.number} · ${i.title}${i.labels.length?" · "+i.labels.join(", "):""}`}</span><b>↗</b>
-            </a>):<p className="muted">{results.issues.length?"No returned issues match these filters.":`No open issues returned for ${results.repository}.`}</p>}
+            <div key={i.number} className="rowline issue-handoff-row">
+              <a className="issue" href={i.url} target="_blank" rel="noreferrer">
+                <span>{`#${i.number} · ${i.title}${i.labels.length?" · "+i.labels.join(", "):""}`}</span> ↗
+              </a>
+              <Link className="btn ghost" href={issueHandoffHref(results.repository,i.number)} prefetch={false}
+                aria-label={`Prepare agent for issue #${i.number}`}>Prepare agent</Link>
+            </div>):<p className="muted">{results.issues.length?"No returned issues match these filters.":`No open issues returned for ${results.repository}.`}</p>}
         </>:<p className="muted">No current issue results. Load a repository to begin.</p>}
       </div>
       <div className="two"><div className="panel"><h3>Agent workspace</h3>
-        <p className="muted">Use the AI Agent for evidence retrieval, diagnosis and an exact patch proposal. Enter the repository and problem there. GitHub writes remain approval-gated.</p><Link className="btn" href="/dashboard/agent">Open AI Agent →</Link></div>
+        <p className="muted">Use the AI Agent for evidence retrieval, diagnosis and an exact patch proposal. Prepare an issue to prefill its repository and number, then add reproduction details yourself. Nothing runs automatically. GitHub writes remain approval-gated.</p><Link className="btn" href="/dashboard/agent">Open AI Agent →</Link></div>
         <div className="panel"><h3>Safety</h3><div className="rowline"><span>Issue read</span><b className="good">ON</b></div><div className="rowline"><span>Repository write</span><b className="warn">APPROVAL</b></div></div></div>
     </div></main></div>;
 }

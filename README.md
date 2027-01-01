@@ -62,6 +62,10 @@ The web application includes:
 - Observability
 - Patch review
 
+### Prepare an agent investigation from an issue
+
+On **Issues**, load a public repository and use **Prepare agent** next to a returned issue. The Agent workspace opens with the canonical repository and issue number prefilled. Review the issue on GitHub and enter reproduction details or search terms yourself; the issue title, body and labels are not copied into the agent prompt. Opening the handoff does not call the model, retrieve additional source, or authorize writes. Changing the repository clears the selected issue and its prefilled prompt. The existing explicit Run and patch-review steps still apply.
+
 ## Safety model
 
 RepoPilot is intentionally approval-gated.
@@ -73,10 +77,10 @@ Repository source is retrieved for analysis. No GitHub write is performed.
 The model receives only retrieved repository evidence and is instructed not to invent files or claim execution it did not perform.
 
 ### Approval phase
-A user must explicitly approve a proposed patch before the GitHub write endpoint accepts it.
+A user must explicitly approve a proposed patch before the GitHub write endpoint accepts it. Replacement text for an existing file is applied literally, including JavaScript dollar sequences; unmodified surrounding content is retained. This does not make the multi-file write operation atomic or replace server authorization.
 
 ### Write phase
-Approved changes are written to a separate branch. Before updating an existing file, RepoPilot verifies that the proposed oldText still exists in the current file. This helps prevent stale patches from silently overwriting newer work.
+Approved changes are written to a separate branch. Before updating an existing file, RepoPilot verifies that the proposed oldText identifies a single occurrence, including overlapping matches; an empty anchor is accepted only for an empty file. An ambiguous anchor returns HTTP 409 without writing that file. The approval branch has already been created and earlier files may have been updated, so review the branch and propose a more specific anchor before retrying. Approved replacement content and supplied anchors must be explicit, well-formed Unicode strings; invalid text is rejected before branch creation. Existing files must decode as UTF-8 without replacement characters being introduced by decoding. The update preserves a leading UTF-8 BOM and unchanged UTF-8 bytes (including CRLF); invalid existing bytes return HTTP 409 before that file is written. A genuine U+FFFD character remains valid. Before any GitHub request, the apply route also requires the exact canonical repository owner/name, rather than a URL, path alias, or implicitly coerced value. Before branch creation, every proposed path must be a unique, well-formed relative Git file path: no empty, dot, parent or .git components, backslashes or control characters. Literal filename punctuation, percent signs and Unicode are encoded per path component for both content reads and writes. This guard checks the requested destinations, not the existence, type or simultaneous validity of every file. This is not revision binding or atomic multi-file application.
 
 RepoPilot does not automatically merge pull requests.
 

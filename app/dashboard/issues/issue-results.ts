@@ -4,7 +4,7 @@ export type IssueResults = { repository: string; issues: Issue[] };
 export function parseIssueRepository(value: string) {
   const match = value.trim().match(/^https?:\/\/(?:www\.)?github\.com\/([a-z0-9][a-z0-9-]*)\/([a-z0-9_.-]+)\/?$/i);
   const owner = match?.[1], repo = match?.[2].replace(/\.git$/i, "");
-  if (!owner || !repo || repo === "." || repo === "..")
+  if (!owner || !repo || repo === "." || repo === ".." || /\.git$/i.test(repo))
     throw Error("Enter a public GitHub repository URL.");
   const repository = `${owner}/${repo}`;
   return { repository, url: `https://github.com/${repository}` };
@@ -46,4 +46,31 @@ export function filterIssues(issues: readonly Issue[], query: string, label: str
     return issue.title.toLowerCase().includes(text) ||
       issue.labels.some(value => value.toLowerCase().includes(text));
   });
+}
+
+// Only repository identity and a numeric issue ID are transferred. No issue
+// title, label, body, or caller-provided prompt enters the agent input.
+function canonicalIssueHandoff(repository: string, number: number) {
+  const parsed = parseIssueRepository(`https://github.com/${repository}`);
+  if (parsed.repository !== repository || !Number.isSafeInteger(number) || number <= 0)
+    throw Error("Invalid issue handoff.");
+  return { ...parsed, number, issueUrl: `${parsed.url}/issues/${number}` };
+}
+
+export function issueHandoffHref(repository: string, number: number): string {
+  const value = canonicalIssueHandoff(repository, number);
+  return "/dashboard/agent?" + new URLSearchParams({
+    repository: value.repository, issue: String(value.number)
+  }).toString();
+}
+
+export function parseIssueHandoff(search: string) {
+  const params = new URLSearchParams(search);
+  if (!params.has("repository") && !params.has("issue")) return null;
+  const repository = params.get("repository"), issue = params.get("issue");
+  if (params.getAll("repository").length !== 1 || params.getAll("issue").length !== 1 ||
+      [...params.keys()].some(key => key !== "repository" && key !== "issue") ||
+      !repository || !issue || !/^[1-9]\d*$/.test(issue))
+    throw Error("Invalid issue handoff.");
+  return canonicalIssueHandoff(repository, Number(issue));
 }
