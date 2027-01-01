@@ -18,6 +18,16 @@ function encodePatchPath(path: unknown): string | null {
   return parts.map(encodeURIComponent).join("/");
 }
 
+// The API accepts the exact owner/name identity supplied by the reviewed
+// UI, not a URL or an alias that URL parsing would silently normalize.
+function isCanonicalRepository(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  const match = /^([a-z0-9][a-z0-9-]*)\/([a-z0-9_.-]+)$/i.exec(value);
+  if (!match || match[0] !== value) return false;
+  const name = match[2];
+  return name !== "." && name !== ".." && !/\.git$/i.test(name);
+}
+
 export async function POST(req: Request) {
   try {
     const {
@@ -44,7 +54,11 @@ export async function POST(req: Request) {
       );
     }
 
-    if (!repo || !Array.isArray(files) || files.length === 0) {
+    if (!isCanonicalRepository(repo)) {
+      return NextResponse.json({ error: "Use a canonical GitHub repository owner/name." }, { status: 400 });
+    }
+
+    if (!Array.isArray(files) || files.length === 0) {
       return NextResponse.json({ error: "Approval payload is incomplete." }, { status: 400 });
     }
 
